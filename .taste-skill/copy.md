@@ -70,7 +70,7 @@ Read about 3logiq
 
 Every product on this page runs on it, on servers we manage. Your project can run on the same setup or on your own AWS, Google Cloud, Azure or DigitalOcean account.
 
-## Tell us what you need built
+## Tell 3logiq what you need built
 
 A few lines are enough to start. We work from Colombo (GMT+5:30) with clients in Sri Lanka, Australia and the UAE.
 

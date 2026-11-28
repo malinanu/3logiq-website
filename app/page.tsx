@@ -269,7 +269,7 @@ export default function Home() {
         <div className="wrap">
           <div className="grid grid--top">
             <div className="span-5 stack-4">
-              <h2 id="start-h">Tell us what you need built</h2>
+              <h2 id="start-h">Tell 3logiq what you need built</h2>
               <p className="t-lead">
                 A few lines are enough to start. We work from Colombo (GMT+5:30) with clients in Sri Lanka, Australia
                 and the UAE.
@@ -315,7 +315,7 @@ export default function Home() {
                 </div>
               <div className="field field--full">
                 <label htmlFor="f-brief">What you need built</label>
-                <textarea id="f-brief" name="brief" rows={9} required aria-describedby="f-brief-err" />
+                <textarea id="f-brief" name="brief" rows={15} required aria-describedby="f-brief-err" />
                 <p className="field__error" id="f-brief-err" hidden>Write a line or two about the project.</p>
               </div>
               <input className="hp" type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
