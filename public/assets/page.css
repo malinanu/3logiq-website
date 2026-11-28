@@ -1,15 +1,15 @@
-/* 3logiq page CSS. The palette and type exactly as start.mjs dealt them (cobalt-on-sand, host),
+/* 3logiq page CSS. The palette and type exactly as start.mjs dealt them (cobalt-on-sand; type familjen: host and sora fail hero-lines),
    then only what sits inside a visual and the kit lacks (references/system.md). */
 html:root {
   --p-bg: #e6dbc7; --p-surface: #ddd0b9; --p-ink: #062b8a; --p-muted: #3253a4;
   --p-accent: #062b8a; --p-accent-ink: #e6dbc7; --p-action: #062b8a; --p-action-ink: #e6dbc7;
   --p-inv-bg: #062b8a; --p-inv-surface: #153a90; --p-inv-ink: #e6dbc7; --p-inv-muted: #aab0bc;
   --p-inv-accent: #e6dbc7; --p-inv-accent-ink: #062b8a; --p-inv-action: #e6dbc7; --p-inv-action-ink: #062b8a;
-  --font-display: "Host Grotesk", system-ui, sans-serif;
-  --font-text: "Host Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.035em;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
   --display-tracking-xl: -0.04em;
 }
 
@@ -98,3 +98,12 @@ html:root {
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: var(--s-5) 0 0; }
 .chips li { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: var(--t-small); }
 .page-list { margin-top: var(--s-8); }
+
+/* the studio's counters: two per row on the page's own columns (span-3 + span-3 inside the span-6) */
+.stats.stats--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gutter, 24px); margin-top: var(--s-4); }
+#studio .panel--diagram { margin-top: 0; min-height: 520px; }
+@media (max-width: 1023px) { #studio .panel--diagram { min-height: 400px; } }
+
+/* screens per section where the stacked content needs two (layout-v4.md, the tablet and the phone) */
+@media (min-width: 640px) and (max-width: 1279px) { #games { --h: 2; } }
+@media (max-width: 639px) { #games, #clients, #studio { --hm: 2; } }

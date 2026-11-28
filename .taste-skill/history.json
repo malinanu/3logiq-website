@@ -1,9 +1,13 @@
 {
   "palettes": [
+    "cobalt-on-sand",
+    "cobalt-on-sand",
     "cobalt-on-sand"
   ],
   "types": [
-    "host"
+    "host",
+    "sora",
+    "familjen"
   ],
   "dealt": [
     "host",

@@ -238,43 +238,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* STUDIO: the statement, with the counter moment. */}
+      {/* STUDIO: who builds it and on what; the diagram is its picture, the counters roll once. */}
       <section className="section" id="studio" aria-labelledby="studio-h">
         <div className="wrap">
-          <div className="grid grid--top">
+          <div className="grid grid--top fill">
             <div className="span-6 stack-4">
               <h2 id="studio-h">Malin Jayaweera writes the code</h2>
               <p className="t-lead">
-                3logiq is one founder and a shared stack. Malin has shipped software for more than eight years,
-                including AR campaigns at an advertising agency before 3logiq.
+                3logiq is one founder and one stack: Go and PostgreSQL behind Next.js and Flutter. Malin has shipped
+                software for more than eight years, including AR campaigns at an advertising agency before 3logiq.
               </p>
+              <div className="stats stats--cols" data-moment="counter-rolls">
+                <div className="stat"><p className="t-stat">5</p><p className="t-small muted">products of our own</p></div>
+                <div className="stat"><p className="t-stat">4</p><p className="t-small muted">browser games</p></div>
+                <div className="stat"><p className="t-stat">4</p><p className="t-small muted">client builds on this page</p></div>
+                <div className="stat"><p className="t-stat">8</p><p className="t-small muted">years shipping software</p></div>
+              </div>
               <p><a className="link" href="/about/">Read about 3logiq</a></p>
             </div>
-            <div className="span-5 start-8 stats" data-moment="counter-rolls">
-              <div className="stat"><p className="t-stat">5</p><p className="t-small muted">products of our own</p></div>
-              <div className="stat"><p className="t-stat">4</p><p className="t-small muted">browser games</p></div>
-              <div className="stat"><p className="t-stat">4</p><p className="t-small muted">client builds on this page</p></div>
-              <div className="stat"><p className="t-stat">8</p><p className="t-small muted">years shipping software</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STACK: a diagram card of the one stack. */}
-      <section className="section" id="stack" aria-labelledby="stack-h">
-        <div className="wrap">
-          <div className="grid grid--top">
-            <h2 id="stack-h" className="span-5">
-              One stack from database to phone. <span className="muted">Go, PostgreSQL, Next.js and Flutter.</span>
-            </h2>
-            <p className="span-6 start-7 muted">
-              Every product on this page runs on it, on servers we manage. Your project can run on the same setup or on
-              your own AWS, Google Cloud, Azure or DigitalOcean account.
-            </p>
-          </div>
-          <div className="panel panel--diagram fill">
-            <div className="dg" data-diagram="">
-              <script type="application/json" dangerouslySetInnerHTML={html(JSON.stringify(stackDiagram))} />
+            <div className="span-6 start-7 panel panel--diagram">
+              <div className="dg" data-diagram="">
+                <script type="application/json" dangerouslySetInnerHTML={html(JSON.stringify(stackDiagram))} />
+              </div>
             </div>
           </div>
         </div>
@@ -290,6 +275,11 @@ export default function Home() {
                 A few lines are enough to start. We work from Colombo (GMT+5:30) with clients in Sri Lanka, Australia
                 and the UAE.
               </p>
+              <ul className="rows rows--spec">
+                <li><span className="rows__name">What it should do</span><p>The job it does and who uses it.</p></li>
+                <li><span className="rows__name">Where it runs</span><p>Web, phone, a browser game, or all three.</p></li>
+                <li><span className="rows__name">When you need it</span><p>A date, a launch or an event, if there is one.</p></li>
+              </ul>
             </div>
             <form
               className="form span-6 start-7"
@@ -325,7 +315,7 @@ export default function Home() {
                 </div>
               <div className="field field--full">
                 <label htmlFor="f-brief">What you need built</label>
-                <textarea id="f-brief" name="brief" rows={4} required aria-describedby="f-brief-err" />
+                <textarea id="f-brief" name="brief" rows={9} required aria-describedby="f-brief-err" />
                 <p className="field__error" id="f-brief-err" hidden>Write a line or two about the project.</p>
               </div>
               <input className="hp" type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" />

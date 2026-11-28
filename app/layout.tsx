@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
         />
         {css.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body suppressHydrationWarning>
         {/* deal: hero triptych, nav-mega, close-word, footer-statement, rhythm surface-pairs, buttons pill,
-            mark: the client's logo (replaces the dealt wordmark), palette cobalt-on-sand, type host,
+            mark: the client's logo (replaces the dealt wordmark), palette cobalt-on-sand, type familjen,
             moments iris-opens (#games) and counter-rolls (#studio) */}
         <JsonLd
           data={{
