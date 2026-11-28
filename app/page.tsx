@@ -106,7 +106,7 @@ export default function Home() {
         <div className="wrap">
           <div className="grid grid--top">
             <h2 id="trunc-h" className="span-5">Trunc, our link platform, runs in production</h2>
-            <p className="span-6 start-7 muted">
+            <p className="span-6 start-7">
               Shorten a link, print its QR code, then watch every click by country, device and referrer. Free to
               start; paid plans from $9.99 a month.{" "}
               <a className="link" href="https://trunc.site" rel="noopener">Open trunc.site</a>
@@ -130,8 +130,8 @@ export default function Home() {
             </div>
             <div className="grid">
               <a className="card card--row card--open span-6" href="/work/yathra/">
-                <h3>Finds places by what you mean</h3>
-                <p>Ask Yathra for quiet beaches near Galle at sunset and it finds the short videos that show them, on a map.</p>
+                <h3>Yathra finds places by what you mean</h3>
+                <p>Ask for quiet beaches near Galle at sunset and it finds the short videos that show them, on a map.</p>
                 <div className="panel">
                   <div className="stage stage--fade-b">
                     <div className="at-rise fit to-edge" style={{ ["--fit-max" as string]: "380px", ["--ax" as string]: "max(24px, 50% - 190px)", ["--ay" as string]: "56px", ["--ay-sm" as string]: "56px" }} data-ui-loop="" dangerouslySetInnerHTML={html(yathraSearch)} />
@@ -139,8 +139,8 @@ export default function Home() {
                 </div>
               </a>
               <a className="card card--row card--open span-6" href="/work/sapmaya/">
-                <h3>Warns people near a hazard</h3>
-                <p>Sapmaya matches hazard zones to where people are, then sends the alert by SMS and browser push.</p>
+                <h3>Sapmaya warns people near a hazard</h3>
+                <p>It matches hazard zones to where people are, then sends the alert by SMS and browser push.</p>
                 <div className="panel">
                   <div className="stage stage--fade-b">
                     <div className="at-rise fit" style={{ ["--fit-max" as string]: "380px", ["--ax" as string]: "32px", ["--ay" as string]: "calc(100% - 180px)", ["--ay-sm" as string]: "calc(100% - 180px)" }} dangerouslySetInnerHTML={html(sapmayaNotify)} />
@@ -151,15 +151,15 @@ export default function Home() {
           </div>
           <div className="grid">
             <a className="card card--row card--open span-6" href="/work/spotto/">
-              <h3>Guides travellers around the island</h3>
-              <p>Spotto is a Flutter app for travellers, a portal for local businesses and an admin console, all on one Go API.</p>
+              <h3>Spotto guides travellers around the island</h3>
+              <p>A Flutter app for travellers, a portal for local businesses and an admin console, on one Go API.</p>
               <div className="panel panel--phone">
                 <img className="frame__img" src="/work/spotto-app.webp" alt="The Spotto app: a map of Weligama Bay with a surf school offer and a daily quest" loading="lazy" />
               </div>
             </a>
             <a className="card card--row card--open span-6" href="/work/happywedding/">
-              <h3>Gives each wedding its own photo site</h3>
-              <p>HappyWedding lets a couple pick a theme, edit the page and share it with guests. Priced per wedding, not by subscription.</p>
+              <h3>HappyWedding gives each wedding a photo site</h3>
+              <p>A couple picks a theme, edits the page and shares it with guests. Priced per wedding, not by subscription.</p>
               <div className="panel">
                 <div className="stage stage--fade-b">
                   <div className="at-rise fit" style={{ ["--fit-max" as string]: "340px", ["--ax" as string]: "max(24px, 50% - 170px)", ["--ay" as string]: "40px", ["--ay-sm" as string]: "40px" }} dangerouslySetInnerHTML={html(weddingChecklist)} />
@@ -174,8 +174,8 @@ export default function Home() {
       <section className="section ground-surface" id="games" aria-labelledby="games-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
         <div className="wrap">
           <div className="grid grid--top">
-            <h2 id="games-h" className="span-5">Browser games that load from a link</h2>
-            <p className="span-6 start-7 muted">
+            <h2 id="games-h" className="span-5">Frostvale and our other browser games</h2>
+            <p className="span-6 start-7">
               Built with three.js for phones first, played in the browser with nothing to install.{" "}
               <a className="link" href="https://openworldchrismasgame.3logiq.com/" rel="noopener">Play Frostvale</a>
             </p>
@@ -203,12 +203,13 @@ export default function Home() {
       {/* CLIENTS: rows beside one working search, on the same surface band. */}
       <section className="section ground-surface" id="clients" aria-labelledby="clients-h">
         <div className="wrap">
-          <div className="section-head">
+          <div className="grid grid--top fill">
+            <div className="span-6">
+              <div className="section-head">
             <h2 id="clients-h">Software we built for clients</h2>
             <p>Four recent builds. We name a client only with their permission.</p>
           </div>
-          <div className="grid grid--top fill">
-            <ul className="rows span-6">
+            <ul className="rows">
               {clients.map((c) => (
                 <li key={c.slug}>
                   <a className="rows__name" href={`/work/${c.slug}/`}>{c.slug === "gemstockkeep" ? "Gem custody tracking" : c.name}</a>
@@ -226,7 +227,8 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <div className="span-6 start-7 frame frame--lit frame--fill">
+            </div>
+            <div className="span-6 start-7 panel panel--clients">
               <div className="stage">
                 <div className="at-rise fit" style={{ ["--fit-max" as string]: "400px", ["--ax" as string]: "max(24px, 50% - 200px)", ["--ay" as string]: "48px", ["--ay-sm" as string]: "24px" }} dangerouslySetInnerHTML={html(carSearch)} />
               </div>
@@ -272,7 +274,7 @@ export default function Home() {
                 A few lines are enough to start. We work from Colombo (GMT+5:30) with clients in Sri Lanka, Australia
                 and the UAE.
               </p>
-              <ul className="rows rows--spec">
+              <ul className="rows">
                 <li><span className="rows__name">What it should do</span><p>The job it does and who uses it.</p></li>
                 <li><span className="rows__name">Where it runs</span><p>Web, phone, a browser game, or all three.</p></li>
                 <li><span className="rows__name">When you need it</span><p>A date, a launch or an event, if there is one.</p></li>

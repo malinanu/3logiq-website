@@ -116,3 +116,19 @@ html:root {
 #clients .rows__name { display: inline-block; padding-block: 10px; margin-block: -10px; }
 .ly-collage .pc-note { align-content: start; padding-right: 10cqw; }
 .pc-stat strong { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; }
+
+/* consistency round 1 */
+/* one height for the main action everywhere (the triptych recipe's 64px button made a second look) */
+.hero--triptych .hero__cta .btn { height: var(--btn-h, 44px); padding-inline: var(--s-5); font-size: var(--t-body); }
+/* the footer's wordmark: room for Familjen's ascenders */
+.close__word { line-height: 1; padding-top: .06em; }
+/* the hero figure stays a figure, not a second heading */
+.pc-stat strong { font-size: max(20px, 3.8cqw); }
+@media (max-width: 639px) { .ly-collage .pc-note b { display: none; } }
+/* clients: the search on a lit panel that fills its column */
+.panel--clients { position: relative; min-height: 100%; border-radius: var(--r-lg); background: var(--g-alt, rgb(255 255 255 / .35)); overflow: hidden; }
+.panel--clients > .stage { position: absolute; inset: 0; }
+@media (max-width: 1023px) { .panel--clients { min-height: 380px; } }
+/* games: the screenshots take the screen, so the gap to the next section matches the others */
+@media (min-width: 1280px) { .games-row .panel { --p-h: 430px; } }
+@media (max-width: 639px) { .games-row .panel { --p-h: 300px; } }

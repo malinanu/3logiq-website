@@ -81,7 +81,7 @@ export const truncStat = `<div class="ui ui-panel ui-stat" data-ui="stat" data-f
         .map((h, i) => `<rect rx="3" x="${(i * 29.14).toFixed(2)}" y="${(120 - h * 1.12).toFixed(2)}" width="21.14" height="${(h * 1.12).toFixed(2)}"/>`)
         .join("")}</g>
     </svg>
-    <div class="ui-stat__axis" aria-hidden="true"><span>Country: Sri Lanka</span><span>Device: mobile</span><span>Today</span></div>
+    <div class="ui-stat__axis" aria-hidden="true"><span>Nov 14</span><span>Nov 21</span><span>Today</span></div>
   </div>
 </div>`;
 
