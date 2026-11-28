@@ -1,6 +1,6 @@
 {
  "start": "2026-11-27T21:50:36.674Z",
- "round": 1,
+ "round": 2,
  "idle": 0,
  "errors": 0,
  "status": "fail",
@@ -11,6 +11,15 @@
    "status": "fail",
    "fails": 4,
    "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-28T08:19:48.668Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
    "reused": false,
    "stopHookActive": false
   }
@@ -28,17 +37,17 @@
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "40953eb95eb70b18:8da5f3bf",
+ "roundKey": "9d415ea4a11817cf:8da5f3bf",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "40953eb95eb70b18",
+ "fp": "9d415ea4a11817cf",
  "page": "out/index.html",
  "found": {
   "fails": [
    {
     "check": "no-visual",
-    "where": "section#start \"Tell us what you need built\"",
+    "where": "section#start \"Tell 3logiq what you need built\"",
     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
@@ -50,32 +59,16 @@
      "no-visual"
     ],
     "wheres": [
-     "section#start \"Tell us what you need built\""
-    ]
-   },
-   {
-    "check": "copy-headings",
-    "where": "div.wrap > div.grid.games-row > a.card.card--open:nth-of-type(2) > h3 \"Christmas Endless Runner\"",
-    "msg": "\"Christmas Endless Runner\" names no product, part, place or section (4 headings like it; at most one brand line per page) (and 3 more like it: \"AstroSpin, an orbital ar\", \"Malin Jayaweera writes t\", \"Tell us what you need bu\")",
-    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "copy-headings"
-    ],
-    "wheres": [
-     "div.wrap > div.grid.games-row > a.card.card--open:nth-of-type(2) > h3 \"Christmas Endless Runner\""
+     "section#start \"Tell 3logiq what you need built\""
     ]
    },
    {
     "check": "section-gaps",
     "where": "section#start / footer#contact",
-    "msg": "399px between these sections, +92% against the median 208px of gaps at a change of ground",
+    "msg": "353px between these sections, +75% against the median 202px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     390
     ],
     "from": "consistency",
     "ids": [
@@ -83,38 +76,6 @@
     ],
     "wheres": [
      "section#start / footer#contact"
-    ]
-   },
-   {
-    "check": "empty-visual",
-    "where": "div.grid > a.card.card--row:nth-of-type(1) > div.panel.panel--phone > img.frame__img \"spotto-app.webp\"",
-    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
-    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "empty-visual"
-    ],
-    "wheres": [
-     "div.grid > a.card.card--row:nth-of-type(1) > div.panel.panel--phone > img.frame__img \"spotto-app.webp\""
-    ]
-   },
-   {
-    "check": "neighbour",
-    "where": "#start section.section \"Tell us what you need builtA few\"",
-    "msg": "framed, 364px of the footer shows",
-    "fix": "keep the next section's heading and picture out of this screen",
-    "widths": [
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "neighbour"
-    ],
-    "wheres": [
-     "#start section.section \"Tell us what you need builtA few\""
     ]
    }
   ],
@@ -162,7 +123,7 @@
    {
     "check": "text-contrast",
     "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__st \"Safe\"",
-    "msg": "11 lines of text in drawn mocks read under 4.5:1 (3 colour pairs), the worst \"Safe\" in #536fae on #e6dbc7 at 3.6:1",
+    "msg": "12 lines of text in drawn mocks read under 4.5:1 (4 colour pairs), the worst \"Safe\" in #536fae on #e6dbc7 at 3.6:1",
     "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
     "widths": [
      1440
@@ -175,15 +136,14 @@
     "msg": "89px between these sections, -57% against the median 208px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
     "where": "section#start / footer#contact",
-    "msg": "uneven space at the edge of a band: 283px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "msg": "265px between these sections, +27% against the median 208px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -346,34 +306,18 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 121,
+   "consistency": 120,
    "layout": 4
   }
  },
  "open": [
   {
-   "check": "copy-headings",
-   "where": "div.wrap > div.grid.games-row > a.card.card--open:nth-of-type(2) > h3 \"Christmas Endless Runner\"",
-   "msg": "\"Christmas Endless Runner\" names no product, part, place or section (4 headings like it; at most one brand line per page) (and 3 more like it: \"AstroSpin, an orbital ar\", \"Malin Jayaweera writes t\", \"Tell us what you need bu\")",
-   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "copy-headings"
-   ],
-   "wheres": [
-    "div.wrap > div.grid.games-row > a.card.card--open:nth-of-type(2) > h3 \"Christmas Endless Runner\""
-   ]
-  },
-  {
    "check": "section-gaps",
    "where": "section#start / footer#contact",
-   "msg": "399px between these sections, +92% against the median 208px of gaps at a change of ground",
+   "msg": "353px between these sections, +75% against the median 202px of gaps at a change of ground",
    "fix": "use one gap between sections (all within 25% of each other)",
    "widths": [
-    1440
+    390
    ],
    "from": "consistency",
    "ids": [
@@ -382,44 +326,12 @@
    "wheres": [
     "section#start / footer#contact"
    ]
-  },
-  {
-   "check": "empty-visual",
-   "where": "div.grid > a.card.card--row:nth-of-type(1) > div.panel.panel--phone > img.frame__img \"spotto-app.webp\"",
-   "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
-   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "empty-visual"
-   ],
-   "wheres": [
-    "div.grid > a.card.card--row:nth-of-type(1) > div.panel.panel--phone > img.frame__img \"spotto-app.webp\""
-   ]
-  },
-  {
-   "check": "neighbour",
-   "where": "#start section.section \"Tell us what you need builtA few\"",
-   "msg": "framed, 364px of the footer shows",
-   "fix": "keep the next section's heading and picture out of this screen",
-   "widths": [
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "neighbour"
-   ],
-   "wheres": [
-    "#start section.section \"Tell us what you need builtA few\""
-   ]
   }
  ],
  "waived": [
   {
    "check": "no-visual",
-   "where": "section#start \"Tell us what you need built\"",
+   "where": "section#start \"Tell 3logiq what you need built\"",
    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
    "widths": [
@@ -431,11 +343,11 @@
     "no-visual"
    ],
    "wheres": [
-    "section#start \"Tell us what you need built\""
+    "section#start \"Tell 3logiq what you need built\""
    ],
    "reason": "the enquiry form is the page's booking form; sections.md allows a booking form as one section without a picture"
   }
  ],
  "warnCount": 22,
- "at": "2026-11-28T08:17:01.042Z"
+ "at": "2026-11-28T08:19:48.668Z"
 }
