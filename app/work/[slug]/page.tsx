@@ -41,7 +41,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         />
       )}
       <div className="wrap">
-        <a className="link" href={back}>Back to the home page</a>
+        <a className="link" href={back}>See all {w.section === "product" ? "products" : w.section === "game" ? "games" : "client work"}</a>
         <h1>{w.name}</h1>
         <p className="t-lead">{w.tagline}</p>
         <p className="page__meta">

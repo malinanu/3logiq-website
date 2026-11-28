@@ -107,3 +107,12 @@ html:root {
 /* screens per section where the stacked content needs two (layout-v4.md, the tablet and the phone) */
 @media (min-width: 640px) and (max-width: 1279px) { #games { --h: 2; } }
 @media (max-width: 639px) { #games, #clients, #studio { --hm: 2; } }
+
+/* critique fixes */
+.pc-stat .lbl em { font-style: normal; font-size: max(13px, 1.4cqw); background: #eef0f5; color: #3b4660; padding: .2cqw 1cqw; border-radius: 99px; margin-left: 1cqw; }
+.pc-stat strong { letter-spacing: 0; }
+.ui-stat__label .ui-chip { margin-left: 6px; vertical-align: 1px; }
+.games-row .card.card--open > .panel { margin: 0 0 var(--s-5); }
+#clients .rows__name { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.ly-collage .pc-note { align-content: start; padding-right: 10cqw; }
+.pc-stat strong { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; }

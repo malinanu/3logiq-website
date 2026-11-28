@@ -2,7 +2,7 @@
 name: "GemStockKeep"
 tagline: "Custody tracking for the gem trade: which stone, who holds it, since when."
 section: "client"
-status: "Deployed"
+status: "Live"
 link: ""
 image: ""
 order: 2

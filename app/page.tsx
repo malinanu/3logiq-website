@@ -52,19 +52,16 @@ export default function Home() {
             >
               <div className="ly-collage__set is-on">
                 <div className="ly-piece" style={{ left: "4%", top: "6%", width: "72%", height: "50%" }}>
-                  <Shot src="/work/trunc.webp" alt="" />
+                  <Shot src="/work/trunc.webp" alt="" pos="0% 0%" />
                 </div>
-                <div className="ly-piece pc-stat" style={{ left: "52%", top: "46%", width: "44%" }}>
-                  <span className="lbl">Clicks this week</span>
+                <div className="ly-piece pc-stat" style={{ left: "8%", top: "60%", width: "40%" }}>
+                  <span className="lbl">Clicks this week <em>Sample</em></span>
                   <strong>2,852</strong>
                   <span className="up">Up 18.2% on last week</span>
                 </div>
-                <div className="ly-piece pc-note" style={{ left: "6%", top: "64%", width: "40%" }}>
+                <div className="ly-piece pc-note" style={{ left: "52%", top: "80%", width: "44%", height: "16%" }}>
                   <b>Trunc</b>
                   <span>Free plan. Paid plans from $9.99 a month.</span>
-                </div>
-                <div className="ly-piece pc-qr" style={{ left: "70%", top: "80%", width: "26%", height: "16%" }}>
-                  <span>trunc.site/menu</span>
                 </div>
               </div>
               <div className="ly-collage__set" aria-hidden="true">
@@ -115,7 +112,7 @@ export default function Home() {
               <a className="link" href="https://trunc.site" rel="noopener">Open trunc.site</a>
             </p>
           </div>
-          <div className="ui app fill" role="img" aria-label="The Trunc dashboard: a list of short links, each screened before it goes live, beside the click chart for one link" data-ui-pause-host="">
+          <div className="ui app fill" role="img" aria-label="The Trunc dashboard: a list of short links, each screened before it goes live, beside the click chart for one link, with sample data" data-ui-pause-host="">
             <div className="app__pane app__pane--list" dangerouslySetInnerHTML={html(truncWindow)} />
             <div className="app__pane app__pane--open" data-ui-loop="" dangerouslySetInnerHTML={html(truncStat)} />
           </div>

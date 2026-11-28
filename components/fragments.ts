@@ -64,7 +64,7 @@ const bars = [58, 62, 55, 66, 61, 70, 64, 72, 68, 76, 71, 80, 77, 92];
 export const truncStat = `<div class="ui ui-panel ui-stat" data-ui="stat" data-from="2412" data-to="2852" data-suffix="">
   <div class="ui-stat__head">
     <div class="ui-stat__top">
-      <span class="ui-stat__label">trunc.site/sale · clicks</span>
+      <span class="ui-stat__label">trunc.site/sale · clicks <span class="ui-chip ui-chip--plain">Sample</span></span>
       <span class="ui-stat__range">Last 14 days<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
     </div>
     <div class="ui-stat__line">
