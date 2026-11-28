@@ -20,9 +20,9 @@ export default function About() {
         <div className="prose">
           <h2>The founder</h2>
           <p>
-            {site.founder} founded 3logiq and writes its code. He is a full-stack engineer with more than eight years of
-            experience. The company&apos;s first records date from {site.founded}; it has been his full-time work since
-            November 2025.
+            {site.founder} founded 3logiq and writes its code, as a full-stack engineer with more than eight years of
+            experience. The company&apos;s first records date from {site.founded}; it has been Malin&apos;s full-time
+            work since November 2025.
           </p>
           <h2>Before 3logiq</h2>
           <p>
