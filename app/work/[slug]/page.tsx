@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getOne, getWork, sectionLabel } from "@/lib/work";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { shot } from "@/lib/img";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getWork().map((w) => ({ slug: w.slug }));
@@ -57,7 +58,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         )}
         {w.image && (
           <figure className={`page__shot${phone ? " page__shot--phone" : ""}`}>
-            <img src={w.image} alt={`${w.name}, a screenshot`} />
+            <img {...shot(w.image, "(max-width: 1279px) 100vw, 1280px")} alt={`${w.name}, a screenshot`} />
           </figure>
         )}
         <div className="prose" dangerouslySetInnerHTML={{ __html: w.html }} />

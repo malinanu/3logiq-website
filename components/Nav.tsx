@@ -1,5 +1,6 @@
 import { LogoMark } from "./Logo";
 import { getBySection } from "@/lib/work";
+import { shot } from "@/lib/img";
 
 const chev = (
   <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -43,7 +44,7 @@ export function Nav() {
                 </div>
                 <a className="menu-card span-3 start-10" href="/work/trunc/">
                   <div className="panel">
-                    <img className="frame__img" src="/work/trunc.webp" alt="The Trunc home page with its link form and click chart" />
+                    <img className="frame__img" {...shot("/work/trunc.webp", "300px")} loading="lazy" alt="The Trunc home page with its link form and click chart" />
                   </div>
                   <span className="t-card">Trunc is live</span>
                   <span className="t-small muted">Short links, QR codes and click analytics</span>

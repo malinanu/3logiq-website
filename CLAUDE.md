@@ -23,3 +23,4 @@ Company site for 3logiq, a software studio in Colombo. Next.js 15 (App Router), 
 - Finish gate: `node ~/.claude/skills/design-taste-frontend/scripts/gate.mjs out/index.html`
 - Node tools that fetch over the network in a cloud session need `NODE_USE_ENV_PROXY=1`.
 - Docker: `docker build --build-arg NEXT_PUBLIC_CONTACT_WEBHOOK=... -t 3logiq-web .` → nginx on :80
+- New screenshot in `public/work/`: also save `<name>-480.webp` and `<name>-960.webp` and add its size to `lib/img.ts` (`shot()` gives width, height and srcset).

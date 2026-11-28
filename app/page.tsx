@@ -9,6 +9,7 @@ import {
 } from "@/components/fragments";
 import { getBySection } from "@/lib/work";
 import { site } from "@/lib/site";
+import { shot } from "@/lib/img";
 
 const html = (s: string) => ({ __html: s });
 
@@ -19,11 +20,11 @@ const arrow = (
   </svg>
 );
 
-function Shot({ src, alt, pos = "50% 0%" }: { src: string; alt: string; pos?: string }) {
+function Shot({ src, alt, pos = "50% 0%", vw = 30 }: { src: string; alt: string; pos?: string; vw?: number }) {
   return (
     <div className="pc-shot">
       <span className="pc-shot__bar" aria-hidden="true"><i /><i /><i /></span>
-      <img src={src} alt={alt} style={{ objectPosition: pos }} />
+      <img {...shot(src, `(max-width: 639px) 70vw, ${vw}vw`)} alt={alt} style={{ objectPosition: pos }} />
     </div>
   );
 }
@@ -89,7 +90,7 @@ export default function Home() {
                 </div>
                 <div className="ly-piece pc-phone" style={{ left: "62%", top: "6%", width: "34%", height: "90%" }}>
                   <div>
-                    <img src="/work/spotto-app.webp" alt="" />
+                    <img {...shot("/work/spotto-app.webp", "200px")} alt="" />
                   </div>
                 </div>
               </div>
@@ -154,7 +155,7 @@ export default function Home() {
               <h3>Spotto guides travellers around the island</h3>
               <p>A Flutter app for travellers, a portal for local businesses and an admin console, on one Go API.</p>
               <div className="panel panel--phone">
-                <img className="frame__img" src="/work/spotto-app.webp" alt="The Spotto app: a map of Weligama Bay with a surf school offer and a daily quest" />
+                <img className="frame__img" {...shot("/work/spotto-app.webp", "260px")} alt="The Spotto app: a map of Weligama Bay with a surf school offer and a daily quest" />
               </div>
             </a>
             <a className="card card--row card--open span-6" href="/work/happywedding/">
@@ -184,7 +185,7 @@ export default function Home() {
             {games.map((g) => (
               <a key={g.slug} className="card card--open span-4" href={`/work/${g.slug}/`}>
                 <div className="panel panel--shot">
-                  <img className="frame__img" src={g.image} alt={`${g.name}, in play`} loading="lazy" />
+                  <img className="frame__img" {...shot(g.image!, "(max-width: 1023px) 100vw, 410px")} alt={`${g.name}, in play`} loading="lazy" />
                 </div>
                 <h3>{g.slug === "frostvale" ? "Frostvale, a Christmas open world" : g.slug === "astrospin" ? "AstroSpin, an orbital arcade game" : g.name}</h3>
                 <p>
