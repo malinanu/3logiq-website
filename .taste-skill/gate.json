@@ -3,7 +3,7 @@
  "round": 2,
  "idle": 0,
  "errors": 0,
- "status": "fail",
+ "status": "pass",
  "history": [
   {
    "at": "2026-11-28T08:17:01.042Z",
@@ -19,6 +19,15 @@
    "mode": "manual",
    "status": "fail",
    "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-28T08:22:19.534Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
    "round": 2,
    "reused": false,
    "stopHookActive": false
@@ -41,7 +50,7 @@
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "9d415ea4a11817cf",
+ "fp": "776d0feb03fa84bf",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -60,22 +69,6 @@
     ],
     "wheres": [
      "section#start \"Tell 3logiq what you need built\""
-    ]
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#start / footer#contact",
-    "msg": "353px between these sections, +75% against the median 202px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-gaps"
-    ],
-    "wheres": [
-     "section#start / footer#contact"
     ]
    }
   ],
@@ -310,24 +303,7 @@
    "layout": 4
   }
  },
- "open": [
-  {
-   "check": "section-gaps",
-   "where": "section#start / footer#contact",
-   "msg": "353px between these sections, +75% against the median 202px of gaps at a change of ground",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "section#start / footer#contact"
-   ]
-  }
- ],
+ "open": [],
  "waived": [
   {
    "check": "no-visual",
@@ -349,5 +325,5 @@
   }
  ],
  "warnCount": 22,
- "at": "2026-11-28T08:19:48.668Z"
+ "at": "2026-11-28T08:22:19.534Z"
 }
