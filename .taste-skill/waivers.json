@@ -1,0 +1,3 @@
+[
+  { "check": "no-visual", "target": "section#start", "reason": "the enquiry form is the page's booking form; sections.md allows a booking form as one section without a picture" }
+]

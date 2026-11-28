@@ -1,0 +1,44 @@
+[
+  {
+    "file": "go.svg",
+    "set": "logos",
+    "name": "go",
+    "source": "@iconify-json/logos (Gil Barbara, CC0)"
+  },
+  {
+    "file": "postgresql.svg",
+    "set": "logos",
+    "name": "postgresql",
+    "source": "@iconify-json/logos (Gil Barbara, CC0)"
+  },
+  {
+    "file": "redis.svg",
+    "set": "logos",
+    "name": "redis",
+    "source": "@iconify-json/logos (Gil Barbara, CC0)"
+  },
+  {
+    "file": "nextdotjs.svg",
+    "set": "logos",
+    "name": "nextjs-icon",
+    "source": "@iconify-json/logos (Gil Barbara, CC0)"
+  },
+  {
+    "file": "flutter.svg",
+    "set": "logos",
+    "name": "flutter",
+    "source": "@iconify-json/logos (Gil Barbara, CC0)"
+  },
+  {
+    "file": "docker.svg",
+    "set": "logos",
+    "name": "docker-icon",
+    "source": "@iconify-json/logos (Gil Barbara, CC0)"
+  },
+  {
+    "file": "cloudflare.svg",
+    "set": "logos",
+    "name": "cloudflare-icon",
+    "source": "@iconify-json/logos (Gil Barbara, CC0)"
+  }
+]
