@@ -3,7 +3,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://3logiq.com").replace(/\/$/, ""),
   title: "3logiq: software studio in Colombo, Sri Lanka",
   description:
-    "3logiq builds web apps, mobile apps and browser games for clients in Sri Lanka, Australia and the UAE, and runs its own products, including Trunc.",
+    "3logiq builds web apps, mobile apps and browser games for clients in Sri Lanka, Australia and the UAE, and runs its own: Trunc, Yathra, Sapmaya, Spotto, HappyWedding and the game Frostvale.",
   // Where the enquiry form posts (n8n webhook). Empty: the form falls back to a mailto: link.
   formEndpoint: process.env.NEXT_PUBLIC_CONTACT_WEBHOOK || "",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@3logiq.example",

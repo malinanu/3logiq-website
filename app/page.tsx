@@ -154,7 +154,7 @@ export default function Home() {
               <h3>Spotto guides travellers around the island</h3>
               <p>A Flutter app for travellers, a portal for local businesses and an admin console, on one Go API.</p>
               <div className="panel panel--phone">
-                <img className="frame__img" src="/work/spotto-app.webp" alt="The Spotto app: a map of Weligama Bay with a surf school offer and a daily quest" loading="lazy" />
+                <img className="frame__img" src="/work/spotto-app.webp" alt="The Spotto app: a map of Weligama Bay with a surf school offer and a daily quest" />
               </div>
             </a>
             <a className="card card--row card--open span-6" href="/work/happywedding/">
@@ -278,6 +278,7 @@ export default function Home() {
                 <li><span className="rows__name">What it should do</span><p>The job it does and who uses it.</p></li>
                 <li><span className="rows__name">Where it runs</span><p>Web, phone, a browser game, or all three.</p></li>
                 <li><span className="rows__name">When you need it</span><p>A date, a launch or an event, if there is one.</p></li>
+                <li><span className="rows__name">Your budget</span><p>A range is enough, in LKR, AUD, AED or USD.</p></li>
               </ul>
             </div>
             <form
