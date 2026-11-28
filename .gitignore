@@ -10,3 +10,6 @@ next-env.d.ts
 shots/
 .impeccable/review/
 .impeccable/live/
+.taste-skill/gate/
+.taste-skill/consistency/
+out/
