@@ -1,13 +1,12 @@
-import Link from "next/link";
-
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-xl px-4 py-32 text-center">
-      <p className="text-sm font-medium text-brand">404</p>
-      <h1 className="mt-2 text-3xl font-semibold">Page not found</h1>
-      <Link href="/" className="mt-6 inline-block text-brand underline underline-offset-4">
-        Back to home
-      </Link>
-    </div>
+    <article className="page">
+      <div className="wrap">
+        <p className="t-label muted">404</p>
+        <h1>This page does not exist</h1>
+        <p className="t-lead">The link may be old. The home page lists every product, game and client build.</p>
+        <p style={{ marginTop: "var(--s-6)" }}><a className="link" href="/">Go to the home page</a></p>
+      </div>
+    </article>
   );
 }

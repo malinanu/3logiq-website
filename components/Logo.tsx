@@ -1,7 +1,7 @@
-// Vector redraw of the 3logiq mark (from public/logo.png).
-export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
+// Vector redraw of the 3logiq mark (public/logo.png): orange on slate.
+export function LogoMark({ size = 28 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 1302 1302" className={className} aria-hidden="true">
+    <svg viewBox="0 0 1302 1302" width={size} height={size} aria-hidden="true" className="logo-mark">
       <rect width="1302" height="1302" rx="300" fill="#31383f" />
       <g fill="#ff5a1e">
         <polygon points="430,323 778,323 837,428 489,428" />
@@ -12,14 +12,5 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
         <polygon points="894,619 1015,619 842,921 721,921" />
       </g>
     </svg>
-  );
-}
-
-export function Logo() {
-  return (
-    <span className="inline-flex items-center gap-2.5">
-      <LogoMark />
-      <span className="text-lg font-semibold tracking-tight">3logiq</span>
-    </span>
   );
 }

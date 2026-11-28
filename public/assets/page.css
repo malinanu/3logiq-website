@@ -1,0 +1,100 @@
+/* 3logiq page CSS. The palette and type exactly as start.mjs dealt them (cobalt-on-sand, host),
+   then only what sits inside a visual and the kit lacks (references/system.md). */
+html:root {
+  --p-bg: #e6dbc7; --p-surface: #ddd0b9; --p-ink: #062b8a; --p-muted: #3253a4;
+  --p-accent: #062b8a; --p-accent-ink: #e6dbc7; --p-action: #062b8a; --p-action-ink: #e6dbc7;
+  --p-inv-bg: #062b8a; --p-inv-surface: #153a90; --p-inv-ink: #e6dbc7; --p-inv-muted: #aab0bc;
+  --p-inv-accent: #e6dbc7; --p-inv-accent-ink: #062b8a; --p-inv-action: #e6dbc7; --p-inv-action-ink: #062b8a;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+
+/* the client's logo in the nav and footer */
+.nav__logo .logo-mark { flex: none; border-radius: 7px; }
+
+/* ---------- hero collage pieces (sized in % of the collage, text in container units) ---------- */
+.ly-collage { container-type: inline-size; }
+.ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(6 43 138 / .12), 0 22px 48px -22px rgb(6 43 138 / .45); border-radius: 1.6cqw; overflow: hidden; }
+.pc-shot { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; background: #fff; }
+.pc-shot__bar { display: flex; gap: .9cqw; padding: 1.2cqw 1.6cqw; background: #f1ede4; }
+.pc-shot__bar i { width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: #cfc6b4; }
+.pc-shot img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+.ly-collage .pc-stat, .ly-collage .pc-note, .ly-collage .pc-search, .ly-collage .pc-alert {
+  background: #fff; color: #10204a; padding: 3cqw 3.4cqw; display: grid; gap: 1.2cqw;
+  font: 400 max(13px, 2cqw)/1.3 var(--font-text);
+}
+.pc-stat .lbl, .pc-search .lbl, .pc-alert .lbl { color: #5b6478; font-size: max(13px, 1.7cqw); }
+.pc-stat strong { font: 500 7cqw/1 var(--font-mono); letter-spacing: -0.02em; }
+.pc-stat .up { color: #1f7a4d; font-weight: 500; }
+.pc-note b { font-weight: 600; font-size: max(13px, 2.4cqw); }
+.ly-collage .pc-qr {
+  background: #fff; display: grid; align-content: end; padding: 2cqw;
+  background-image: repeating-conic-gradient(#10204a 0 25%, #fff 0 50%); background-size: 2.2cqw 2.2cqw;
+}
+.pc-qr span { background: #fff; padding: .6cqw 1cqw; border-radius: .8cqw; font: 500 max(13px, 1.7cqw)/1.2 var(--font-mono); color: #10204a; justify-self: start; }
+.pc-search .q { border: 1px solid #d9dce4; border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; font-weight: 500; }
+.pc-search .r { padding-top: 1.2cqw; border-top: 1px solid #eceef3; }
+.pc-alert b { font-size: max(13px, 2.6cqw); font-weight: 600; color: #a1260f; }
+.ly-collage .pc-phone { background: #111; border-radius: 4.6cqw; padding: 1.2cqw; }
+.pc-phone > div { width: 100%; height: 100%; border-radius: 3.6cqw; overflow: hidden; }
+.pc-phone img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+@media (max-width: 639px) { .pc-search .r:last-child { display: none; } }
+
+/* ---------- app-frame: Trunc (sections-library.md, app-frame; the recipe's page CSS) ---------- */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+.app > .app__pane--open { padding: var(--s-6); }
+.app > .app__pane--open > .ui-stat { max-width: 640px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+  .app > .app__pane--open { padding: var(--s-4); }
+}
+
+/* ---------- card groups: one --p-h per group ---------- */
+#products .panel { --p-h: 300px; }
+@media (max-width: 639px) { #products .panel { --p-h: 180px; } }
+.panel--phone { display: grid; place-items: start center; overflow: hidden; }
+.panel--phone > .frame__img { width: min(260px, 60%); height: auto; object-fit: contain; margin-top: var(--s-6); border-radius: 28px; box-shadow: 0 22px 48px -22px rgb(6 43 138 / .45); }
+.games-row { margin-top: var(--s-7); }
+.games-row .panel { --p-h: 300px; margin: 0 0 var(--s-5); }
+.games-row .panel > .frame__img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .games-row .panel { --p-h: 200px; } }
+.panel--diagram { margin-top: var(--s-7); }
+
+/* the honeypot field: never shown, never focused */
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* ---------- inner pages (about, labs, a work page): plain reading pages, not screen sections ---------- */
+.page { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.page h1 { font: var(--display-weight) clamp(38px, 2.5vw + 26px, 64px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-3) 0 var(--s-5); max-width: 18ch; }
+.page .t-lead { max-width: 52ch; }
+.page__meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); color: var(--muted); font-size: var(--t-small); margin-top: var(--s-5); }
+.page__shot { margin-top: var(--s-8); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
+.page__shot img { display: block; width: 100%; height: auto; }
+.page__shot--phone { max-width: 320px; }
+.prose { max-width: 62ch; margin-top: var(--s-8); }
+.prose h2 { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-7) 0 var(--s-4); }
+.prose p, .prose li { font-size: var(--t-body); line-height: 1.7; }
+.prose ul { padding-left: 1.2em; }
+.prose li + li { margin-top: var(--s-2); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: var(--s-5) 0 0; }
+.chips li { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: var(--t-small); }
+.page-list { margin-top: var(--s-8); }

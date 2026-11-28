@@ -1,47 +1,50 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "3logiq is a Sri Lankan software product studio founded by Malin Jayaweera.",
+  description: "3logiq is a software studio in Colombo, Sri Lanka, founded by Malin Jayaweera.",
   alternates: { canonical: "/about/" },
 };
 
 export default function About() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-16 sm:px-6">
-      <p className="text-sm font-medium text-brand">About</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Small studio, long-term products.</h1>
-      <div className="prose-3l mt-8">
-        <p>
-          3logiq is a software product studio based in {site.location}. We build SaaS products we own and operate, and
-          we take on a few custom builds for clients who want the same quality.
+    <article className="page">
+      <div className="wrap">
+        <p className="t-label muted">About</p>
+        <h1>A software studio that runs its own products</h1>
+        <p className="t-lead">
+          3logiq builds web apps, mobile apps and browser games in Colombo, Sri Lanka, for clients here, in Australia
+          and in the UAE, and it runs products of its own.
         </p>
-        <p>
-          The company&apos;s first records date from {site.founded}. Since November 2025, 3logiq has been the full-time
-          focus of its founder, {site.founder}.
-        </p>
-        <h2>Founder</h2>
-        <p>
-          {site.founder} is a full-stack engineer with more than eight years of experience. Before 3logiq, he spent
-          several years in the digital and innovation team of an advertising agency, building AR and WebAR campaigns
-          and web platforms. Today he designs, builds and runs 3logiq&apos;s products end to end, from Go backends and
-          PostgreSQL to Next.js and Flutter frontends.
-        </p>
-        <h2>How we work</h2>
-        <ul>
-          <li>Own the whole product: design, code, hosting, billing and support.</li>
-          <li>Boring, proven infrastructure: Go, PostgreSQL, Docker and Cloudflare.</li>
-          <li>Local where it matters: LKR pricing, local payment gateways and SMS, and Sri Lankan regulations.</li>
-        </ul>
+        <div className="prose">
+          <h2>The founder</h2>
+          <p>
+            {site.founder} founded 3logiq and writes its code. He is a full-stack engineer with more than eight years of
+            experience. The company&apos;s first records date from {site.founded}; it has been his full-time work since
+            November 2025.
+          </p>
+          <h2>Before 3logiq</h2>
+          <p>
+            Malin spent several years in the digital and innovation team of an advertising agency in Sri Lanka, building
+            AR and WebAR campaigns and web platforms. That work, shown here for its makers, not as 3logiq work:
+          </p>
+          <ul>
+            <li>Virtual Nade Gura, an AR guide for the Sri Pada pilgrimage, for Sunquick</li>
+            <li>The Cycling Challenge, a branded game and AR experience for MILO</li>
+            <li>A karaoke WebAR filter that records your performance in the browser</li>
+          </ul>
+          <h2>How we work</h2>
+          <ul>
+            <li>One stack: Go, PostgreSQL and Redis behind Next.js web apps and Flutter mobile apps.</li>
+            <li>Hosted on servers we manage on Oracle Cloud, with Docker and Cloudflare, or on your own cloud account.</li>
+            <li>Local services where they matter: PayHere and Polar.sh for payments, Text.lk for SMS.</li>
+          </ul>
+        </div>
+        <div className="btn-row" style={{ marginTop: "var(--s-7)" }}>
+          <a className="btn btn--primary" href="/#start">Start a project</a>
+        </div>
       </div>
-      <Link
-        href="/work-with-us/#contact"
-        className="mt-6 inline-block rounded-lg bg-brand px-5 py-3 font-medium text-white hover:bg-brand-600"
-      >
-        Get in touch
-      </Link>
-    </div>
+    </article>
   );
 }

@@ -1,31 +1,65 @@
-import Link from "next/link";
-import { Logo } from "./Logo";
-import { nav, site } from "@/lib/site";
+import { LogoMark } from "./Logo";
+import { getBySection } from "@/lib/work";
+
+const arrow = (
+  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+    <path className="m-arrow__stem" d="M1 6h8" />
+    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+  </svg>
+);
 
 export function Footer() {
+  const cols = [
+    { h: "Products", items: getBySection("product").map((w) => ({ href: `/work/${w.slug}/`, label: w.name })) },
+    { h: "Games", items: getBySection("game").map((w) => ({ href: `/work/${w.slug}/`, label: w.name })) },
+    {
+      h: "Studio",
+      items: [
+        { href: "/about/", label: "About" },
+        { href: "/#clients", label: "Client work" },
+        { href: "/labs/", label: "Labs" },
+        { href: "/#start", label: "Contact" },
+      ],
+    },
+  ];
   return (
-    <footer className="mt-24 border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
-        <div>
-          <Logo />
-          <p className="mt-3 max-w-xs text-sm text-mute">{site.tagline}.</p>
+    <footer className="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+      <div className="wrap">
+        <div className="closing__cta close--word">
+          <div className="section-head--split">
+            <div>
+              <h2 id="close-h">Start a project with 3logiq</h2>
+              <p className="t-lead">Web apps, mobile apps and browser games, built and run from Colombo.</p>
+            </div>
+            <a className="btn btn--primary" href="/#start">Start a project{arrow}</a>
+          </div>
+          <p className="close__word" aria-hidden="true">3logiq</p>
         </div>
-        <nav aria-label="Footer" className="flex flex-col gap-2 text-sm">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="text-mute hover:text-fg">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="text-sm text-mute">
-          <p>{site.location}</p>
-          <a href={`mailto:${site.email}`} className="mt-2 inline-block hover:text-fg">
-            {site.email}
-          </a>
+        <div className="closing__links">
+          <div className="grid">
+            <div className="span-4 stack-4">
+              <a className="nav__logo" href="/#top">
+                <LogoMark />
+                3logiq
+              </a>
+              <p className="footer__lede">A software studio in Colombo, Sri Lanka.</p>
+            </div>
+            {cols.map((c, i) => (
+              <div key={c.h} className={`span-2 footer__col${i === 0 ? " start-7" : ""}`}>
+                <h3>{c.h}</h3>
+                <ul>
+                  {c.items.map((it) => (
+                    <li key={it.href}><a href={it.href}>{it.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="footer__legal">
+            <span>&copy; 2026 3logiq</span>
+            <div className="socials" />
+          </div>
         </div>
-      </div>
-      <div className="border-t border-line py-5 text-center text-xs text-mute">
-        © {new Date().getFullYear()} 3logiq. All rights reserved.
       </div>
     </footer>
   );
