@@ -1,0 +1,115 @@
+name: Deploy to CloudPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push cancels an older queued one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Check required secrets
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          missing=0
+          for v in SSH_HOST SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS DEPLOY_PATH; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret $v"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the static site
+        env:
+          # Public values only: they end up in the HTML. Set them under Settings → Secrets and variables → Actions → Variables.
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          NEXT_PUBLIC_CONTACT_WEBHOOK: ${{ vars.NEXT_PUBLIC_CONTACT_WEBHOOK }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_CF_BEACON_TOKEN: ${{ vars.NEXT_PUBLIC_CF_BEACON_TOKEN }}
+          NEXT_PUBLIC_BUSINESS_NAME: ${{ vars.NEXT_PUBLIC_BUSINESS_NAME }}
+          NEXT_PUBLIC_BUSINESS_ADDRESS: ${{ vars.NEXT_PUBLIC_BUSINESS_ADDRESS }}
+          NEXT_PUBLIC_SUPPORT_EMAIL: ${{ vars.NEXT_PUBLIC_SUPPORT_EMAIL }}
+          NEXT_PUBLIC_SUPPORT_PHONE: ${{ vars.NEXT_PUBLIC_SUPPORT_PHONE }}
+        run: |
+          npm ci
+          npm run build
+          test -f out/index.html
+          ls out
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Pinned host key (no ssh-keyscan at deploy time = no MITM window)
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy with rsync
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          PORT="${SSH_PORT:-22}"
+          SSH="ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          # Refuse to deploy anywhere but a CloudPanel htdocs folder, so a typo cannot wipe another directory
+          $SSH "$SSH_USER@$SSH_HOST" "test -d '$DEPLOY_PATH' && case '$DEPLOY_PATH' in /home/*/htdocs/*) exit 0;; *) echo 'DEPLOY_PATH must be a CloudPanel htdocs folder' >&2; exit 1;; esac"
+          # --delay-updates swaps files in at the end, so visitors never see a half-uploaded site
+          rsync -rlptz --delete-after --delay-updates \
+            --chmod=D755,F644 \
+            -e "$SSH" \
+            out/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+
+      - name: Smoke test
+        if: ${{ vars.SITE_URL != '' }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          case "$SITE_URL" in
+            http://*|https://*) ;;
+            *) echo "::error::SITE_URL must start with https:// (got '$SITE_URL')"; exit 1;;
+          esac
+          for path in / /privacy/ /terms/ /refund-policy/; do
+            ok=0
+            for i in 1 2 3; do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$path?v=${GITHUB_SHA::7}" || true)
+              echo "$path attempt $i: HTTP ${code:-no response}"
+              [ "$code" = "200" ] && { ok=1; break; }
+              sleep 5
+            done
+            [ $ok = 1 ] || { echo "::error::$SITE_URL$path did not return 200. Files are uploaded; check DNS, SSL and that DEPLOY_PATH is the site's root."; exit 1; }
+          done
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
