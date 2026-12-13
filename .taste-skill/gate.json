@@ -1,34 +1,16 @@
 {
- "start": "2026-12-13T10:49:21.434Z",
- "round": 2,
+ "start": "2026-12-13T13:16:32.757Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-13T11:08:39.670Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 24,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-13T11:13:41.046Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 5,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-13T11:18:03.235Z",
+   "at": "2026-12-13T13:19:31.971Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 2,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   }
@@ -42,15 +24,11 @@
   "category": "software products and custom builds",
   "primary": "Start a project",
   "rounds": 3,
-  "start": "2026-12-13T10:49:21.434Z",
+  "start": "2026-12-13T13:16:32.757Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "b7cf3f3c2d02417c:851586a0",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "187e45bd1d2b97f5",
+ "fp": "f5a535d71a34b51e",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -196,7 +174,7 @@
    {
     "check": "dark-ground",
     "where": "section#process > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame",
-    "msg": "the ground behind the UI is nearly as light as the UI on it (white on near-white) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "msg": "the ground behind the UI is only 1.1:1 lighter than its card (5.0% against 3.8% luminance; needs 3:1) (inside a held section or scroll scene, whose motion --quick does not check)",
     "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
     "widths": [
      1440
@@ -205,11 +183,12 @@
    },
    {
     "check": "text-contrast",
-    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(3) > span.ui-win__age \"14m\"",
-    "msg": "22 lines of text in drawn mocks read under 4.5:1 (4 colour pairs), the worst \"14m\" in #79825d on #cdd6c6 at 2.72:1",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-avatar \"ME\"",
+    "msg": "66 lines of text in drawn mocks read under 4.5:1 (14 colour pairs), the worst \"ME\" in #ad7e6d on #7c655f at 1.54:1",
     "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
@@ -246,7 +225,7 @@
    {
     "check": "fade-cut",
     "where": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title \"Browser push delivered 1m\"",
-    "msg": "2 lines of div.ui.ui-notify fade out under its edge (\"Browser push delivered\", \"1m\"): drawn at a fraction of #38450f on #fffeff, half-erased",
+    "msg": "a line of div.ui.ui-notify fades out under its edge (\"Browser push delivered\"): drawn at a fraction of #f1f0ec on #504b4c, half-erased",
     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
     "widths": [
      1440
@@ -256,7 +235,7 @@
    {
     "check": "fade-cut",
     "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(3) > span.ui-check__label \"Edit the welcome page\"",
-    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Edit the welcome page\"): drawn at a fraction of #38450f on #fffeff, half-erased",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Edit the welcome page\"): drawn at a fraction of #f1f0ec on #504b4c, half-erased",
     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
     "widths": [
      1440
@@ -275,7 +254,7 @@
    },
    {
     "check": "photo-repeat",
-    "where": "div.wrap > div.grid.run-shots > a.span-6.frame:nth-of-type(1) > img \"trunc.webp\"",
+    "where": "div.wrap > div.grid.run-shots > a.span-6.run-shot:nth-of-type(1) > img \"trunc.webp\"",
     "msg": "the photograph trunc.webp is shown 2 times on the page: a picture the visitor has already seen",
     "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
@@ -285,7 +264,7 @@
    },
    {
     "check": "photo-repeat",
-    "where": "div.wrap > div.grid.run-shots > a.span-6.frame:nth-of-type(2) > img \"frostvale.webp\"",
+    "where": "div.wrap > div.grid.run-shots > a.span-6.run-shot:nth-of-type(2) > img \"frostvale.webp\"",
     "msg": "the photograph frostvale.webp is shown 2 times on the page: a picture the visitor has already seen",
     "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
@@ -297,7 +276,7 @@
    {
     "check": "button-contrast",
     "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary \"See the work\"",
-    "msg": "the button \"See the work\" (#dcddd5) stands only 1.15:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "msg": "the button \"See the work\" (#3e454b) stands only 1.22:1 off the ground around it: it reads as part of the ground, or as switched off",
     "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
     "widths": [
      1440,
@@ -308,7 +287,7 @@
    {
     "check": "button-contrast",
     "where": "div.grid.grid--top > div.span-5.stack-4 > p:nth-of-type(2) > a.btn.btn--secondary \"Message us on WhatsApp\"",
-    "msg": "the button \"Message us on WhatsApp\" (#dcddd5) stands only 1.15:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "msg": "the button \"Message us on WhatsApp\" (#3e454b) stands only 1.22:1 off the ground around it: it reads as part of the ground, or as switched off",
     "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
     "widths": [
      1440,
@@ -428,19 +407,9 @@
     "from": "consistency"
    },
    {
-    "check": "text-contrast",
-    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-win__st \"Safe\"",
-    "msg": "10 lines of text in drawn mocks read under 4.5:1 (3 colour pairs), the worst \"Safe\" in #79825d on #ecebe7 at 3.41:1",
-    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "photo-set",
     "where": "div.grid.games-row > a.card.card--open:nth-of-type(3) > div.panel > img.frame__img \"astrospin-480.webp\"",
-    "msg": "6 photographs in more than one look: lightness from 0.33 to 0.93; warm and cool photographs mixed (b* -22 to +20); the odd one out is astrospin-480.webp",
+    "msg": "6 photographs in more than one look: lightness from 0.33 to 0.93; warm and cool photographs mixed (b* -23 to +20); the odd one out is astrospin-480.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -450,7 +419,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 170,
+   "consistency": 173,
    "layout": 5
   }
  },
@@ -526,6 +495,6 @@
    "reason": "the client gave this number (+94 78 622 3031) to publish; PayHere's bank review requires a phone on the site"
   }
  ],
- "warnCount": 32,
- "at": "2026-12-13T11:18:03.235Z"
+ "warnCount": 31,
+ "at": "2026-12-13T13:19:31.971Z"
 }
