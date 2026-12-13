@@ -47,7 +47,7 @@ Check the fingerprint against `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`
 
 ## 3. GitHub secrets and variables
 
-In the repo, go to **Settings → Secrets and variables → Actions**.
+The workflow uses the GitHub environment **`CLOUDPANEL_PROD`** (Settings → Environments). Put the secrets below in that environment, or at repository level under **Settings → Secrets and variables → Actions**. `SITE_URL` works as either a secret or a variable.
 
 **Secrets**
 

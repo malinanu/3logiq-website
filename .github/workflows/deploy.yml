@@ -17,7 +17,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: production
+    # The GitHub environment that holds the deploy secrets (Settings → Environments).
+    environment: CLOUDPANEL_PROD
 
     steps:
       - name: Checkout
@@ -46,7 +47,7 @@ jobs:
       - name: Build the static site
         env:
           # Public values only: they end up in the HTML. Set them under Settings → Secrets and variables → Actions → Variables.
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.SITE_URL || vars.SITE_URL }}
           NEXT_PUBLIC_CONTACT_WEBHOOK: ${{ vars.NEXT_PUBLIC_CONTACT_WEBHOOK }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
@@ -91,10 +92,10 @@ jobs:
             out/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
 
       - name: Smoke test
-        if: ${{ vars.SITE_URL != '' }}
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: ${{ secrets.SITE_URL || vars.SITE_URL }}
         run: |
+          if [ -z "$SITE_URL" ]; then echo "::warning::SITE_URL is not set; skipping the smoke test"; exit 0; fi
           case "$SITE_URL" in
             http://*|https://*) ;;
             *) echo "::error::SITE_URL must start with https:// (got '$SITE_URL')"; exit 1;;
