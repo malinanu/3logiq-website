@@ -84,7 +84,15 @@ jobs:
           PORT="${SSH_PORT:-22}"
           SSH="ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes -o BatchMode=yes"
           # Refuse to deploy anywhere but a CloudPanel htdocs folder, so a typo cannot wipe another directory
-          $SSH "$SSH_USER@$SSH_HOST" "test -d '$DEPLOY_PATH' && case '$DEPLOY_PATH' in /home/*/htdocs/*) exit 0;; *) echo 'DEPLOY_PATH must be a CloudPanel htdocs folder' >&2; exit 1;; esac"
+          case "$DEPLOY_PATH" in
+            /home/*/htdocs/*) ;;
+            *) echo "::error::DEPLOY_PATH must be a CloudPanel site root, /home/<site-user>/htdocs/<domain>"; exit 1;;
+          esac
+          if ! $SSH "$SSH_USER@$SSH_HOST" "test -d '$DEPLOY_PATH' && test -w '$DEPLOY_PATH'"; then
+            echo "::error::Signed in as the SSH user, but DEPLOY_PATH is not a folder that user can write to. The folders it can see:"
+            $SSH "$SSH_USER@$SSH_HOST" 'ls -d ~/htdocs/* 2>/dev/null || echo "(no ~/htdocs here: is SSH_USER the CloudPanel site user?)"' || true
+            exit 1
+          fi
           # --delay-updates swaps files in at the end, so visitors never see a half-uploaded site
           rsync -rlptz --delete-after --delay-updates \
             --chmod=D755,F644 \
