@@ -1,5 +1,6 @@
 import { LogoMark } from "./Logo";
 import { getBySection } from "@/lib/work";
+import { business } from "@/lib/business";
 
 const arrow = (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -43,6 +44,13 @@ export function Footer() {
                 3logiq
               </a>
               <p className="footer__lede">A software studio in Colombo, Sri Lanka.</p>
+              <address className="footer__contact">
+                <a href={`mailto:${business.email}`}>{business.email}</a>
+                <br />
+                <a href={`tel:${business.phone.replace(/\s/g, "")}`}>{business.phone}</a>
+                <br />
+                {business.address}
+              </address>
             </div>
             {cols.map((c, i) => (
               <div key={c.h} className={`span-2 footer__col${i === 0 ? " start-7" : ""}`}>

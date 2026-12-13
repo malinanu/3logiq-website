@@ -6,7 +6,7 @@ export const site = {
     "3logiq builds web apps, mobile apps and browser games for clients in Sri Lanka, Australia and the UAE, and runs its own: Trunc, Yathra, Sapmaya, Spotto, HappyWedding and the games Frostvale, AstroSpin and Christmas Endless Runner. Founded by Malin Jayaweera.",
   // Where the enquiry form posts (n8n webhook). Empty: the form falls back to a mailto: link.
   formEndpoint: process.env.NEXT_PUBLIC_CONTACT_WEBHOOK || "",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@3logiq.example",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@3logiq.com",
   turnstileKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "",
   beacon: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || "",
   founded: "2020",
