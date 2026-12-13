@@ -79,6 +79,9 @@ The workflow refuses to deploy unless `DEPLOY_PATH` is inside a CloudPanel `htdo
 
 ## 4. Nginx rules (Vhost)
 
+The site can be a **PHP site** or a **Static HTML site** in CloudPanel. The build is plain HTML, CSS and JS, so PHP never runs for it. On a PHP site, the default `location /` sends unknown paths to `/index.php`, which doesn't exist here. Replace that block with the one below. Leave the `location ~ \.php$` block alone: it's harmless.
+
+
 In CloudPanel, open **Sites → 3logiq.com → Vhost**. Add these inside the `server { ... }` block for port 443, and replace the existing `location /` with the one below:
 
 ```nginx
