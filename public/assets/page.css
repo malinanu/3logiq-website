@@ -100,7 +100,7 @@ html:root {
 /* ---------- layout-check round 1 ---------- */
 /* the statement: the two products it names, shown running under it */
 .run-shots { margin-top: var(--s-7); }
-.run-shots .frame { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; }
+.run-shots .run-shot { display: block; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; }
 .run-shots img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
 @media (max-width: 639px) {
   #products .card .panel { --p-h: 170px; }
@@ -118,7 +118,7 @@ html:root {
 
 /* gate round 1 */
 .feature h3, #pricing h3 { font-size: var(--t-card); line-height: 1.3; }
-.run-shots .frame { aspect-ratio: 2 / 1; }
+.run-shots .run-shot { aspect-ratio: 2 / 1; }
 .hero__media .ly-float { left: 56px; right: auto; max-width: 260px; }
 @media (max-width: 639px) { .hero__media .ly-float { left: 16px; } }
 @media (min-width: 640px) and (max-width: 1023px) { #products .feature__shot { max-height: 300px; overflow: hidden; } }
@@ -126,7 +126,7 @@ html:root {
 @media (max-width: 639px) { .games-row .card.card--open > .panel { --p-h: 270px; } }
 
 /* gate round 2 */
-.run-shots .frame { aspect-ratio: 5 / 2; }
+.run-shots .run-shot { aspect-ratio: 5 / 2; }
 @media (min-width: 1280px) { #products .card .panel { --p-h: 200px; } }
 .terms li { position: relative; display: block; }
 .terms svg { position: absolute; left: -28px; top: 0; }
