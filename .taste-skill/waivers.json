@@ -1,5 +1,22 @@
 [
-  { "check": "no-visual", "target": "section#start", "reason": "the enquiry form is the page's booking form; sections.md allows a booking form as one section without a picture" },
-  { "check": "phone-number", "target": "address.contact-lines", "reason": "the client gave this number (+94 78 622 3031) to publish; PayHere's bank review requires a phone on the site" },
-  { "check": "phone-number", "target": "address.footer__contact", "reason": "the client gave this number (+94 78 622 3031) to publish; PayHere's bank review requires a phone on the site" }
+  {
+    "check": "no-visual",
+    "target": "section#start",
+    "reason": "the enquiry form is the page's booking form; sections.md allows a booking form as one section without a picture"
+  },
+  {
+    "check": "phone-number",
+    "target": "address.contact-lines",
+    "reason": "the client gave this number (+94 78 622 3031) to publish; PayHere's bank review requires a phone on the site"
+  },
+  {
+    "check": "phone-number",
+    "target": "address.footer__contact",
+    "reason": "the client gave this number (+94 78 622 3031) to publish; PayHere's bank review requires a phone on the site"
+  },
+  {
+    "check": "scroll-reveal",
+    "target": "div.span-6.start-7 > div.dg",
+    "reason": "the kit's diagram (assets/diagrams) starts its own pulse loop when it comes into view, as diagrams.md specifies; no page script reveals it"
+  }
 ]

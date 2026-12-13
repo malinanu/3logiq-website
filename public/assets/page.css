@@ -124,3 +124,10 @@ html:root {
 @media (min-width: 640px) and (max-width: 1023px) { #products .feature__shot { max-height: 300px; overflow: hidden; } }
 @media (min-width: 1024px) and (max-width: 1279px) { #products .card .panel { --p-h: 170px; } #products .feature__shot { max-height: 330px; overflow: hidden; } #products .card > p:not(.card__facts) { display: none; } }
 @media (max-width: 639px) { .games-row .card.card--open > .panel { --p-h: 270px; } }
+
+/* gate round 2 */
+.run-shots .frame { aspect-ratio: 5 / 2; }
+@media (min-width: 1280px) { #products .card .panel { --p-h: 200px; } }
+.terms li { position: relative; display: block; }
+.terms svg { position: absolute; left: -28px; top: 0; }
+@media (max-width: 1023px) { .terms li { padding-left: 28px; } .terms svg { left: 0; } }

@@ -1,6 +1,6 @@
 {
  "start": "2026-12-13T10:49:21.434Z",
- "round": 1,
+ "round": 2,
  "idle": 0,
  "errors": 0,
  "status": "fail",
@@ -11,6 +11,15 @@
    "status": "fail",
    "fails": 24,
    "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-13T11:13:41.046Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 5,
+   "round": 2,
    "reused": false,
    "stopHookActive": false
   }
@@ -28,28 +37,45 @@
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "1d757baf6919477f:8da5f3bf",
+ "roundKey": "b7cf3f3c2d02417c:851586a0",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "1d757baf6919477f",
+ "fp": "b7cf3f3c2d02417c",
  "page": "out/index.html",
  "found": {
   "fails": [
    {
-    "check": "cut-text",
-    "where": "ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t > b:nth-of-type(2) \"sunset\"",
-    "msg": "cut 35px at the right by the overflow of div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t (and 1 more like it: \"Galle\")",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "check": "spill",
+    "where": "div.wrap > div.hero-text.grid > div.hero__media.span-6 > div.ly-float \"Live trunc.site Free plan, paid plans fr\"",
+    "msg": "runs 79px past the bottom edge of the panel it sits on (div.ui-win__body > div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(4))",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "div.wrap > div.hero-text.grid > div.hero__media.span-6 > div.ly-float \"Live trunc.site Free plan, paid plans fr\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.span-6.start-7 > div.dg \"Go API PostgreSQL Redis Next.js Flutter \"",
+    "msg": "starts \"border-bottom-color\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--pill:nth-of-type(7)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "cut-text"
+     "scroll-reveal"
     ],
     "wheres": [
-     "ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t > b:nth-of-type(2) \"sunset\""
+     "div.wrap > div.grid.grid--top > div.span-6.start-7 > div.dg \"Go API PostgreSQL Redis Next.js Flutter \""
     ]
    },
    {
@@ -67,88 +93,6 @@
     ],
     "wheres": [
      "section#start \"Tell 3logiq what you need built\""
-    ]
-   },
-   {
-    "check": "ui-fit",
-    "where": "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"quiet beaches near Galle at sunset Ctrl \"",
-    "msg": "its \"quiet beaches near Galle\" runs 5px past the fragment's own edge: the fragment is narrower than its content",
-    "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "ui-fit"
-    ],
-    "wheres": [
-     "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"quiet beaches near Galle at sunset Ctrl \""
-    ]
-   },
-   {
-    "check": "copy-headings",
-    "where": "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\"",
-    "msg": "\"Trunc: short links, QR codes and click analytics\" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: \"A written scope and a fi\", \"Weekly demos on a stagin\", \"Handover: the code and a\", \"What every client gets\")",
-    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "copy-headings"
-    ],
-    "wheres": [
-     "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\""
-    ]
-   },
-   {
-    "check": "heading-scale",
-    "where": "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\"",
-    "msg": "h3 headings in 2 sizes, 18px (\"Yathra finds places by w\") to 28px (x1.56)",
-    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "heading-scale"
-    ],
-    "wheres": [
-     "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\""
-    ]
-   },
-   {
-    "check": "photo-upscale",
-    "where": "div.grid.games-row > a.card.card--open:nth-of-type(1) > div.panel > img.frame__img \"img: Frostvale, in play\"",
-    "msg": "frostvale-480.webp: 410x240 shown at 411x360, blown up 1.50x",
-    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "photo-upscale"
-    ],
-    "wheres": [
-     "div.grid.games-row > a.card.card--open:nth-of-type(1) > div.panel > img.frame__img \"img: Frostvale, in play\""
-    ]
-   },
-   {
-    "check": "photo-upscale",
-    "where": "div.grid.games-row > a.card.card--open:nth-of-type(3) > div.panel > img.frame__img \"img: AstroSpin, in play\"",
-    "msg": "astrospin-480.webp: 410x249 shown at 411x360, blown up 1.45x",
-    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "photo-upscale"
-    ],
-    "wheres": [
-     "div.grid.games-row > a.card.card--open:nth-of-type(3) > div.panel > img.frame__img \"img: AstroSpin, in play\""
     ]
    },
    {
@@ -186,7 +130,7 @@
    {
     "check": "section-height",
     "where": "section#run \"We run what we buildTrunc and Frostvale \"",
-    "msg": "the section's content does not fit it: its content is 4px taller than the section (scrollHeight 904, clientHeight 900); its lowest content ends 904px below its top, past 828px (the section less 72px of bottom padding); 3 parts lie outside the section's box (SR-2)",
+    "msg": "the section's content does not fit it: its lowest content ends 865px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
     "widths": [
      1440
@@ -196,15 +140,29 @@
      "section-height"
     ],
     "wheres": [
-     "section#run \"We run what we buildTrunc and Frostvale \"",
-     "section#run > div.wrap > div.grid.run-shots",
-     "section#run > div.wrap > div.grid.run-shots > a.span-6.frame:nth-of-type(1)"
+     "section#run \"We run what we buildTrunc and Frostvale \""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#products \"Products we build and run. Trunc is live\"",
+    "msg": "the section's content does not fit it: its lowest content ends 1760px below its top, past 1728px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#products \"Products we build and run. Trunc is live\""
     ]
    },
    {
     "check": "container-edges",
-    "where": "div.span-4.start-9 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\"",
-    "msg": "4 text blocks start on a left line at x 989, 909px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Your repository and accounts fro\", \"Docs and a handover session.\", \"An optional monthly support plan\") (SR-6)",
+    "where": "div.span-6.start-7 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\"",
+    "msg": "4 text blocks start on a left line at x 772, 692px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Your repository and accounts fro\", \"Docs and a handover session.\", \"An optional monthly support plan\") (SR-6)",
     "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
      1440
@@ -214,231 +172,7 @@
      "container-edges"
     ],
     "wheres": [
-     "div.span-4.start-9 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\""
-    ]
-   },
-   {
-    "check": "container-edges",
-    "where": "div.wrap > div.grid.grid--top > div.span-4.start-9 > h3 \"What every client gets\"",
-    "msg": "1 text block starts on a left line at x 949, 869px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
-    "fix": "start the text on the container's left, or on the one split line every split shares",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "container-edges"
-    ],
-    "wheres": [
-     "div.wrap > div.grid.grid--top > div.span-4.start-9 > h3 \"What every client gets\""
-    ]
-   },
-   {
-    "check": "row-lines",
-    "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t \"Unawatuna, a quiet cove at sunset\"",
-    "msg": "a clipped carousel: its window runs 151-314px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
-    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "row-lines"
-    ],
-    "wheres": [
-     "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t \"Unawatuna, a quiet cove at sunset\""
-    ]
-   },
-   {
-    "check": "row-lines",
-    "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(2) > span.ui-search__t \"Jungle Beach, 6 km from Galle\"",
-    "msg": "a clipped carousel: its window runs 151-314px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
-    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "row-lines"
-    ],
-    "wheres": [
-     "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(2) > span.ui-search__t \"Jungle Beach, 6 km from Galle\""
-    ]
-   },
-   {
-    "check": "split-pair",
-    "where": "section#pricing > div.wrap > div.grid.grid--top \"WebsiteA company or campaign site, built\"",
-    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 949, the first split's at 732; its right column starts at x 949, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
-    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "split-pair"
-    ],
-    "wheres": [
-     "section#pricing > div.wrap > div.grid.grid--top \"WebsiteA company or campaign site, built\""
-    ]
-   },
-   {
-    "check": "split-pair",
-    "where": "section#products > div.wrap > div.group > div.grid.grid--top \"Trunc: short links, QR codes and click a\"",
-    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 623, the first split's at 732 (SR-8)",
-    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "split-pair"
-    ],
-    "wheres": [
-     "section#products > div.wrap > div.group > div.grid.grid--top \"Trunc: short links, QR codes and click a\""
-    ]
-   },
-   {
-    "check": "spill",
-    "where": "div.wrap > div.hero-text.grid > div.hero__media.span-6 > div.ly-float \"Live trunc.site Free plan, paid plans fr\"",
-    "msg": "runs 17px past the right edge of the panel it sits on (div.hero__media.span-6 > div.stage.stage--fade-b > div.at-corner.to-edge > div.ui.ui-panel)",
-    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "spill"
-    ],
-    "wheres": [
-     "div.wrap > div.hero-text.grid > div.hero__media.span-6 > div.ly-float \"Live trunc.site Free plan, paid plans fr\""
-    ]
-   },
-   {
-    "check": "cut-text",
-    "where": "div.ui.ui-panel > div.ui-search__field > span.ui-search__q > span \"quiet beaches near Galle at sunset\"",
-    "msg": "cut 143px at the right by the overflow of div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "cut-text"
-    ],
-    "wheres": [
-     "div.ui.ui-panel > div.ui-search__field > span.ui-search__q > span \"quiet beaches near Galle at sunset\""
-    ]
-   },
-   {
-    "check": "cut-text",
-    "where": "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\"",
-    "msg": "runs past the edge of its box div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "cut-text"
-    ],
-    "wheres": [
-     "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\""
-    ]
-   },
-   {
-    "check": "ui-fit",
-    "where": "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-notify \"Heavy rain warning Your saved area is in\"",
-    "msg": "its \"Map\" runs 29px past the fragment's own edge: the fragment is narrower than its content",
-    "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "ui-fit"
-    ],
-    "wheres": [
-     "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-notify \"Heavy rain warning Your saved area is in\""
-    ]
-   },
-   {
-    "check": "ui-fit",
-    "where": "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"Your wedding site 2 of 5 Pick a theme Up\"",
-    "msg": "its \"2 of 5\" runs 20px past the fragment's own edge: the fragment is narrower than its content",
-    "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "ui-fit"
-    ],
-    "wheres": [
-     "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"Your wedding site 2 of 5 Pick a theme Up\""
-    ]
-   },
-   {
-    "check": "contrast",
-    "where": "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\"",
-    "msg": "body text over a effect reads at 4.2:1 at its worst tenth (needs 4.5:1), on a busy ground",
-    "fix": "put the text on a calm part of the picture, or on a solid panel",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "contrast"
-    ],
-    "wheres": [
-     "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\""
-    ]
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#products / section#games",
-    "msg": "312px between these sections, +117% against the median 144px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-gaps"
-    ],
-    "wheres": [
-     "section#products / section#games"
-    ]
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#games / section#clients",
-    "msg": "269px between these sections, +87% against the median 144px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-gaps"
-    ],
-    "wheres": [
-     "section#games / section#clients"
-    ]
-   },
-   {
-    "check": "collide",
-    "where": "div.grid.grid--top > div.span-6.start-7 > div.dg > svg.dg-svg",
-    "msg": "the words \"Tell 3logiq what you need built\" and the picture div.dg > svg.dg-svg of another section lie in one place: the picture runs out of its section, which is shorter than what it holds",
-    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
-    "widths": [
-     320
-    ],
-    "from": "consistency",
-    "ids": [
-     "collide"
-    ],
-    "wheres": [
-     "div.grid.grid--top > div.span-6.start-7 > div.dg > svg.dg-svg"
+     "div.span-6.start-7 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\""
     ]
    }
   ],
@@ -456,7 +190,7 @@
    {
     "check": "cut-text",
     "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__who \"trunc.site/menu\"",
-    "msg": "shortened with an ellipsis (and 15 more like it: \"Lunch menu PDF · 412 cli\", \"Business card · 188 clic\", \"Shop sale page · 1,204 c\", \"Event sign-up · 96 click\", ...)",
+    "msg": "shortened with an ellipsis (and 11 more like it: \"Lunch menu PDF · 412 cli\", \"Business card · 188 clic\", \"Shop sale page · 1,204 c\", \"Event sign-up · 96 click\", ...)",
     "fix": "give the text room: no overflow clipping a line, no line past its box",
     "widths": [
      1440
@@ -465,18 +199,8 @@
    },
    {
     "check": "cut-text",
-    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(1) > span.ui-note__text > span.ui-note__body \"Your saved area is inside the warning zo\"",
-    "msg": "cut 15px at the right by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(2) > div.panel: a fragment run out through its panel's edge",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "cut-text",
-    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__body \"Same alert, on the web app\"",
-    "msg": "cut 14px at the bottom by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(2) > div.panel: a fragment run out through its panel's edge",
+    "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(3) > span.ui-search__t \"Dalawella beach swing at dusk\"",
+    "msg": "cut 5px at the bottom by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(1) > div.panel: a fragment run out through its panel's edge (and 3 more like it: \"beach\", \"0:18\", \"Same alert, on the web a\")",
     "fix": "give the text room: no overflow clipping a line, no line past its box",
     "widths": [
      1440
@@ -485,7 +209,7 @@
    },
    {
     "check": "scroll-reveal",
-    "where": "section#process \"How a 3logiq project runs A written scop\"",
+    "where": "section#process \"How a 3logiq project runs 1. A written s\"",
     "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -495,7 +219,7 @@
    },
    {
     "check": "pinned",
-    "where": "section#process > div.wrap.mo-pc__grid \"How a 3logiq project runs A written scop\"",
+    "where": "section#process > div.wrap.mo-pc__grid \"How a 3logiq project runs 1. A written s\"",
     "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
     "fix": "let the section scroll with the page",
     "widths": [
@@ -536,16 +260,6 @@
     "from": "consistency"
    },
    {
-    "check": "col-edge",
-    "where": "div.wrap > div.group > div.grid.grid--top > a.span-7.feature__shot",
-    "msg": "the second column starts at 3 places: 623px (section#products), 732px (section.hero.hero--split, section#clients, section#run, section#process, section#studio, section#start), 949px (section#pricing)",
-    "fix": "start the second column of every split on the same one or two grid columns",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "text-contrast",
     "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(3) > span.ui-win__age \"14m\"",
     "msg": "21 lines of text in drawn mocks read under 4.5:1 (3 colour pairs), the worst \"14m\" in #79825d on #cdd6c6 at 2.72:1",
@@ -568,11 +282,10 @@
    {
     "check": "section-gaps",
     "where": "section#products / section#games",
-    "msg": "190px between these sections, -36% against the median 295px of gaps at a change of ground",
+    "msg": "158px between these sections, -46% against the median 295px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
@@ -587,19 +300,9 @@
     "from": "consistency"
    },
    {
-    "check": "photo-set",
-    "where": "div.grid > a.card.card--open:nth-of-type(3) > div.panel.panel--phone > img.frame__img \"spotto-app.webp\"",
-    "msg": "4 photographs in more than one look: warm and cool photographs mixed (b* -10 to +6); the odd one out is spotto-app.webp",
-    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "fade-cut",
-    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(4) > span.ui-avatar \"EV\"",
-    "msg": "3 lines of div.ui.ui-panel fade out under its edge (\"EV\", \"trunc.site/event\", \"PR\"): drawn at a fraction of #675718 on #ece0ce, half-erased",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(4) > span.ui-win__who \"trunc.site/event\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"trunc.site/event\"): drawn at a fraction of #38450f on #f9f6f5, half-erased",
     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
     "widths": [
      1440
@@ -619,7 +322,7 @@
    {
     "check": "copy-length",
     "where": "section#pricing \"Typical prices for client work\"",
-    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Typical prices for clien\" 106, \"Software we built for cl\" 97); 63 words a screen across the page (695 words in 11 screens): a tech page says it in about 80 or fewer",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Typical prices for clien\" 107, \"Software we built for cl\" 97); 64 words a screen across the page (700 words in 11 screens): a tech page says it in about 80 or fewer",
     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
@@ -632,8 +335,7 @@
     "msg": "the photograph trunc.webp is shown 2 times on the page: a picture the visitor has already seen",
     "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
@@ -712,8 +414,8 @@
    },
    {
     "check": "container-edges",
-    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"A written scope and a fixed quoteOne cal\"",
-    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Weekly demos on a staging linkYo\", \"Handover: the code and accounts \") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"1. A written scope and a fixed quoteOne \"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"2. Weekly demos on a staging lin\", \"3. Handover: the code and accoun\") (it is in a scroll scene: told as a WARN) (SR-6)",
     "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
      1440
@@ -763,28 +465,8 @@
    },
    {
     "check": "cut-text",
-    "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t \"Unawatuna, a quiet cove at sunset\"",
-    "msg": "cut 13px at the bottom by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(1) > div.panel: a fragment run out through its panel's edge (and 3 more like it: \"0:42\", \"Your saved area is insid\", \"Upload the photos\")",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "cut-text",
-    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(1) > span.ui-note__text > span.ui-note__title \"Heavy rain warning\"",
-    "msg": "cut 5px at the top by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(2) > div.panel: a fragment run out through its panel's edge",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "cut-text",
-    "where": "div.ui.ui-notify > ul.ui-notify__list > li.ui-note:nth-of-type(1) > span.ui-btn.ui-btn--sm \"Map\"",
-    "msg": "cut 5px at the right by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(2) > div.panel: a fragment run out through its panel's edge",
+    "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(2) > span.ui-search__t \"Jungle Beach, 6 km from Galle\"",
+    "msg": "cut 7px at the bottom by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(1) > div.panel: a fragment run out through its panel's edge (and 5 more like it: \"Beach\", \"Galle\", \"0:31\", \"Browser push delivered 1\", ...)",
     "fix": "give the text room: no overflow clipping a line, no line past its box",
     "widths": [
      390
@@ -804,28 +486,8 @@
    {
     "check": "text-contrast",
     "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-win__st \"Safe\"",
-    "msg": "12 lines of text in drawn mocks read under 4.5:1 (3 colour pairs), the worst \"Safe\" in #79825d on #ecebe7 at 3.41:1",
+    "msg": "10 lines of text in drawn mocks read under 4.5:1 (3 colour pairs), the worst \"Safe\" in #79825d on #ecebe7 at 3.41:1",
     "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "busy-ground",
-    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title \"Browser push delivered 1m\"",
-    "msg": "text over a busy part of a effect (its luminance varies by 0.15 under the words)",
-    "fix": "move the text to a calm part of the picture, or put it on a panel",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#games / section#clients",
-    "msg": "uneven space at the edge of a band: 93px outside its edge, 176px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-    "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
     ],
@@ -834,7 +496,7 @@
    {
     "check": "photo-set",
     "where": "div.grid.games-row > a.card.card--open:nth-of-type(3) > div.panel > img.frame__img \"astrospin-480.webp\"",
-    "msg": "7 photographs in more than one look: lightness from 0.32 to 0.95; warm and cool photographs mixed (b* -22 to +20); the odd one out is astrospin-480.webp",
+    "msg": "6 photographs in more than one look: lightness from 0.33 to 0.94; warm and cool photographs mixed (b* -22 to +20); the odd one out is astrospin-480.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -843,7 +505,7 @@
    },
    {
     "check": "orphan",
-    "where": "div.grid.grid--top > div.span-4.start-9 > ul.terms > li:nth-of-type(2) \"Your repository and accounts from day on\"",
+    "where": "div.grid.grid--top > div.span-6.start-7 > ul.terms > li:nth-of-type(2) \"Your repository and accounts from day on\"",
     "msg": "its last line holds only \"one.\"",
     "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
     "widths": [
@@ -864,261 +526,18 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 175,
-   "layout": 6
+   "consistency": 172,
+   "layout": 5
   }
  },
  "open": [
   {
-   "check": "cut-text",
-   "where": "ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t > b:nth-of-type(2) \"sunset\"",
-   "msg": "cut 35px at the right by the overflow of div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t (and 1 more like it: \"Galle\")",
-   "fix": "give the text room: no overflow clipping a line, no line past its box",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "cut-text"
-   ],
-   "wheres": [
-    "ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t > b:nth-of-type(2) \"sunset\""
-   ]
-  },
-  {
-   "check": "ui-fit",
-   "where": "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"quiet beaches near Galle at sunset Ctrl \"",
-   "msg": "its \"quiet beaches near Galle\" runs 5px past the fragment's own edge: the fragment is narrower than its content",
-   "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "ui-fit"
-   ],
-   "wheres": [
-    "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"quiet beaches near Galle at sunset Ctrl \""
-   ]
-  },
-  {
-   "check": "copy-headings",
-   "where": "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\"",
-   "msg": "\"Trunc: short links, QR codes and click analytics\" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: \"A written scope and a fi\", \"Weekly demos on a stagin\", \"Handover: the code and a\", \"What every client gets\")",
-   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "copy-headings"
-   ],
-   "wheres": [
-    "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\""
-   ]
-  },
-  {
-   "check": "heading-scale",
-   "where": "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\"",
-   "msg": "h3 headings in 2 sizes, 18px (\"Yathra finds places by w\") to 28px (x1.56)",
-   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "heading-scale"
-   ],
-   "wheres": [
-    "div.group > div.grid.grid--top > div.span-5.stack-4 > h3 \"Trunc: short links, QR codes and click a\""
-   ]
-  },
-  {
-   "check": "photo-upscale",
-   "where": "div.grid.games-row > a.card.card--open:nth-of-type(1) > div.panel > img.frame__img \"img: Frostvale, in play\"",
-   "msg": "frostvale-480.webp: 410x240 shown at 411x360, blown up 1.50x",
-   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "photo-upscale"
-   ],
-   "wheres": [
-    "div.grid.games-row > a.card.card--open:nth-of-type(1) > div.panel > img.frame__img \"img: Frostvale, in play\""
-   ]
-  },
-  {
-   "check": "photo-upscale",
-   "where": "div.grid.games-row > a.card.card--open:nth-of-type(3) > div.panel > img.frame__img \"img: AstroSpin, in play\"",
-   "msg": "astrospin-480.webp: 410x249 shown at 411x360, blown up 1.45x",
-   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "photo-upscale"
-   ],
-   "wheres": [
-    "div.grid.games-row > a.card.card--open:nth-of-type(3) > div.panel > img.frame__img \"img: AstroSpin, in play\""
-   ]
-  },
-  {
-   "check": "phone-number",
-   "where": "div.grid.grid--top > div.span-5.stack-4 > address.contact-lines > a:nth-of-type(2) \"+94 78 622 3031\"",
-   "msg": "a phone number in international format: \"+94 78 622 3031\"; a visitor can dial it and reach a stranger (and 3 more like it: div.grid.grid--top > div.span-5.stack-4 > p:nth-of-type(2) > a.btn.btn--secondary, again here, div.grid > div.span-4.stack-4 > address.footer__contact > a:nth-of-type(2))",
-   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "phone-number"
-   ],
-   "wheres": [
-    "div.grid.grid--top > div.span-5.stack-4 > address.contact-lines > a:nth-of-type(2) \"+94 78 622 3031\""
-   ]
-  },
-  {
-   "check": "phone-number",
-   "where": "div.closing__links > div.grid > div.span-4.stack-4 > address.footer__contact \"+94 78 622 3031 21\"",
-   "msg": "a phone number in international format: \"+94 78 622 3031 21\"; a visitor can dial it and reach a stranger",
-   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "phone-number"
-   ],
-   "wheres": [
-    "div.closing__links > div.grid > div.span-4.stack-4 > address.footer__contact \"+94 78 622 3031 21\""
-   ]
-  },
-  {
-   "check": "section-height",
-   "where": "section#run \"We run what we buildTrunc and Frostvale \"",
-   "msg": "the section's content does not fit it: its content is 4px taller than the section (scrollHeight 904, clientHeight 900); its lowest content ends 904px below its top, past 828px (the section less 72px of bottom padding); 3 parts lie outside the section's box (SR-2)",
-   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-height"
-   ],
-   "wheres": [
-    "section#run \"We run what we buildTrunc and Frostvale \"",
-    "section#run > div.wrap > div.grid.run-shots",
-    "section#run > div.wrap > div.grid.run-shots > a.span-6.frame:nth-of-type(1)"
-   ]
-  },
-  {
-   "check": "container-edges",
-   "where": "div.span-4.start-9 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\"",
-   "msg": "4 text blocks start on a left line at x 989, 909px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Your repository and accounts fro\", \"Docs and a handover session.\", \"An optional monthly support plan\") (SR-6)",
-   "fix": "start the text on the container's left, or on the one split line every split shares",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "container-edges"
-   ],
-   "wheres": [
-    "div.span-4.start-9 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\""
-   ]
-  },
-  {
-   "check": "container-edges",
-   "where": "div.wrap > div.grid.grid--top > div.span-4.start-9 > h3 \"What every client gets\"",
-   "msg": "1 text block starts on a left line at x 949, 869px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
-   "fix": "start the text on the container's left, or on the one split line every split shares",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "container-edges"
-   ],
-   "wheres": [
-    "div.wrap > div.grid.grid--top > div.span-4.start-9 > h3 \"What every client gets\""
-   ]
-  },
-  {
-   "check": "row-lines",
-   "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t \"Unawatuna, a quiet cove at sunset\"",
-   "msg": "a clipped carousel: its window runs 151-314px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
-   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "row-lines"
-   ],
-   "wheres": [
-    "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t \"Unawatuna, a quiet cove at sunset\""
-   ]
-  },
-  {
-   "check": "row-lines",
-   "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(2) > span.ui-search__t \"Jungle Beach, 6 km from Galle\"",
-   "msg": "a clipped carousel: its window runs 151-314px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
-   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "row-lines"
-   ],
-   "wheres": [
-    "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(2) > span.ui-search__t \"Jungle Beach, 6 km from Galle\""
-   ]
-  },
-  {
-   "check": "split-pair",
-   "where": "section#pricing > div.wrap > div.grid.grid--top \"WebsiteA company or campaign site, built\"",
-   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 949, the first split's at 732; its right column starts at x 949, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
-   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "split-pair"
-   ],
-   "wheres": [
-    "section#pricing > div.wrap > div.grid.grid--top \"WebsiteA company or campaign site, built\""
-   ]
-  },
-  {
-   "check": "split-pair",
-   "where": "section#products > div.wrap > div.group > div.grid.grid--top \"Trunc: short links, QR codes and click a\"",
-   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 623, the first split's at 732 (SR-8)",
-   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "split-pair"
-   ],
-   "wheres": [
-    "section#products > div.wrap > div.group > div.grid.grid--top \"Trunc: short links, QR codes and click a\""
-   ]
-  },
-  {
    "check": "spill",
    "where": "div.wrap > div.hero-text.grid > div.hero__media.span-6 > div.ly-float \"Live trunc.site Free plan, paid plans fr\"",
-   "msg": "runs 17px past the right edge of the panel it sits on (div.hero__media.span-6 > div.stage.stage--fade-b > div.at-corner.to-edge > div.ui.ui-panel)",
+   "msg": "runs 79px past the bottom edge of the panel it sits on (div.ui-win__body > div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(4))",
    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
    "widths": [
+    1440,
     390
    ],
    "from": "consistency",
@@ -1130,131 +549,67 @@
    ]
   },
   {
-   "check": "cut-text",
-   "where": "div.ui.ui-panel > div.ui-search__field > span.ui-search__q > span \"quiet beaches near Galle at sunset\"",
-   "msg": "cut 143px at the right by the overflow of div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel",
-   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.span-6.start-7 > div.dg \"Go API PostgreSQL Redis Next.js Flutter \"",
+   "msg": "starts \"border-bottom-color\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--pill:nth-of-type(7)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
    "widths": [
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "cut-text"
+    "scroll-reveal"
    ],
    "wheres": [
-    "div.ui.ui-panel > div.ui-search__field > span.ui-search__q > span \"quiet beaches near Galle at sunset\""
+    "div.wrap > div.grid.grid--top > div.span-6.start-7 > div.dg \"Go API PostgreSQL Redis Next.js Flutter \""
    ]
   },
   {
-   "check": "cut-text",
-   "where": "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\"",
-   "msg": "runs past the edge of its box div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel",
-   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "check": "section-height",
+   "where": "section#run \"We run what we buildTrunc and Frostvale \"",
+   "msg": "the section's content does not fit it: its lowest content ends 865px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
    "widths": [
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "cut-text"
+    "section-height"
    ],
    "wheres": [
-    "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\""
+    "section#run \"We run what we buildTrunc and Frostvale \""
    ]
   },
   {
-   "check": "ui-fit",
-   "where": "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-notify \"Heavy rain warning Your saved area is in\"",
-   "msg": "its \"Map\" runs 29px past the fragment's own edge: the fragment is narrower than its content",
-   "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
+   "check": "section-height",
+   "where": "section#products \"Products we build and run. Trunc is live\"",
+   "msg": "the section's content does not fit it: its lowest content ends 1760px below its top, past 1728px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
    "widths": [
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "ui-fit"
+    "section-height"
    ],
    "wheres": [
-    "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-notify \"Heavy rain warning Your saved area is in\""
+    "section#products \"Products we build and run. Trunc is live\""
    ]
   },
   {
-   "check": "ui-fit",
-   "where": "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"Your wedding site 2 of 5 Pick a theme Up\"",
-   "msg": "its \"2 of 5\" runs 20px past the fragment's own edge: the fragment is narrower than its content",
-   "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
+   "check": "container-edges",
+   "where": "div.span-6.start-7 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\"",
+   "msg": "4 text blocks start on a left line at x 772, 692px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Your repository and accounts fro\", \"Docs and a handover session.\", \"An optional monthly support plan\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
    "widths": [
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "ui-fit"
+    "container-edges"
    ],
    "wheres": [
-    "div.panel > div.stage.stage--fade-b > div.at-rise.fit > div.ui.ui-panel \"Your wedding site 2 of 5 Pick a theme Up\""
-   ]
-  },
-  {
-   "check": "contrast",
-   "where": "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\"",
-   "msg": "body text over a effect reads at 4.2:1 at its worst tenth (needs 4.5:1), on a busy ground",
-   "fix": "put the text on a calm part of the picture, or on a solid panel",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "contrast"
-   ],
-   "wheres": [
-    "div.at-rise.fit > div.ui.ui-panel > div.ui-checks__head > div.ui-meta \"2 of 5\""
-   ]
-  },
-  {
-   "check": "section-gaps",
-   "where": "section#products / section#games",
-   "msg": "312px between these sections, +117% against the median 144px of gaps at a change of ground",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "section#products / section#games"
-   ]
-  },
-  {
-   "check": "section-gaps",
-   "where": "section#games / section#clients",
-   "msg": "269px between these sections, +87% against the median 144px of gaps at a change of ground",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "section#games / section#clients"
-   ]
-  },
-  {
-   "check": "collide",
-   "where": "div.grid.grid--top > div.span-6.start-7 > div.dg > svg.dg-svg",
-   "msg": "the words \"Tell 3logiq what you need built\" and the picture div.dg > svg.dg-svg of another section lie in one place: the picture runs out of its section, which is shorter than what it holds",
-   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
-   "widths": [
-    320
-   ],
-   "from": "consistency",
-   "ids": [
-    "collide"
-   ],
-   "wheres": [
-    "div.grid.grid--top > div.span-6.start-7 > div.dg > svg.dg-svg"
+    "div.span-6.start-7 > ul.terms > li:nth-of-type(1) > span \"The code is yours on final payment.\""
    ]
   }
  ],
@@ -1276,8 +631,42 @@
     "section#start \"Tell 3logiq what you need built\""
    ],
    "reason": "the enquiry form is the page's booking form; sections.md allows a booking form as one section without a picture"
+  },
+  {
+   "check": "phone-number",
+   "where": "div.grid.grid--top > div.span-5.stack-4 > address.contact-lines > a:nth-of-type(2) \"+94 78 622 3031\"",
+   "msg": "a phone number in international format: \"+94 78 622 3031\"; a visitor can dial it and reach a stranger (and 3 more like it: div.grid.grid--top > div.span-5.stack-4 > p:nth-of-type(2) > a.btn.btn--secondary, again here, div.grid > div.span-4.stack-4 > address.footer__contact > a:nth-of-type(2))",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-5.stack-4 > address.contact-lines > a:nth-of-type(2) \"+94 78 622 3031\""
+   ],
+   "reason": "the client gave this number (+94 78 622 3031) to publish; PayHere's bank review requires a phone on the site"
+  },
+  {
+   "check": "phone-number",
+   "where": "div.closing__links > div.grid > div.span-4.stack-4 > address.footer__contact \"+94 78 622 3031 21\"",
+   "msg": "a phone number in international format: \"+94 78 622 3031 21\"; a visitor can dial it and reach a stranger",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.closing__links > div.grid > div.span-4.stack-4 > address.footer__contact \"+94 78 622 3031 21\""
+   ],
+   "reason": "the client gave this number (+94 78 622 3031) to publish; PayHere's bank review requires a phone on the site"
   }
  ],
- "warnCount": 41,
- "at": "2026-12-13T11:08:39.670Z"
+ "warnCount": 34,
+ "at": "2026-12-13T11:13:41.047Z"
 }

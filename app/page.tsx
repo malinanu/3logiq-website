@@ -78,10 +78,6 @@ export default function Home() {
               <div className="stage stage--fade-b">
                 <div className="at-corner to-edge" style={v({ "--ax": "56px", "--ay": "56px", "--ax-sm": "16px", "--ay-sm": "16px" })} data-ui-loop="" dangerouslySetInnerHTML={html(truncWindow)} />
               </div>
-              <div className="ly-float">
-                <div className="ly-float__row"><span className="ly-live">Live</span><span>trunc.site</span></div>
-                <div className="ly-float__title">Free plan, paid plans from $9.99 a month</div>
-              </div>
             </div>
           </div>
         </div>
