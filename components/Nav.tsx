@@ -1,6 +1,12 @@
 import { LogoMark } from "./Logo";
-import { getBySection } from "@/lib/work";
 import { shot } from "@/lib/img";
+
+// nav-cards: Products opens three picture cards (the real screens); the other words go to their sections.
+const cards = [
+  { href: "/work/trunc/", img: "/work/trunc.webp", alt: "The Trunc home page", title: "Trunc", line: "Short links, QR codes and click analytics" },
+  { href: "/work/frostvale/", img: "/work/frostvale.webp", alt: "Frostvale's snowy village square", title: "Frostvale", line: "A Christmas open world in the browser" },
+  { href: "/work/spotto/", img: "/work/spotto-app.webp", alt: "The Spotto app's map of Weligama Bay", title: "Spotto", line: "A travel companion for Sri Lanka" },
+];
 
 const chev = (
   <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -9,8 +15,6 @@ const chev = (
 );
 
 export function Nav() {
-  const products = getBySection("product");
-  const games = getBySection("game");
   return (
     <header className="nav">
       <div className="wrap nav__bar">
@@ -24,37 +28,22 @@ export function Nav() {
             <a className="nav__link" href="/#products">Products {chev}</a>
             <div className="nav__menu">
               <div className="wrap grid">
-                <div className="menu-col span-3">
-                  <p className="t-label">Products</p>
-                  {products.map((p) => (
-                    <a key={p.slug} href={`/work/${p.slug}/`}>
-                      {p.name}
-                      <span>{p.status}</span>
-                    </a>
-                  ))}
-                </div>
-                <div className="menu-col span-3">
-                  <p className="t-label">Games</p>
-                  {games.map((g) => (
-                    <a key={g.slug} href={`/work/${g.slug}/`}>
-                      {g.name}
-                      <span>{g.status}</span>
-                    </a>
-                  ))}
-                </div>
-                <a className="menu-card span-3 start-10" href="/work/trunc/">
-                  <div className="panel">
-                    <img className="frame__img" {...shot("/work/trunc.webp", "300px")} loading="lazy" alt="The Trunc home page with its link form and click chart" />
-                  </div>
-                  <span className="t-card">Trunc is live</span>
-                  <span className="t-small muted">Short links, QR codes and click analytics</span>
-                </a>
+                {cards.map((c) => (
+                  <a key={c.href} className="menu-card span-4" href={c.href}>
+                    <div className="panel">
+                      <img className="frame__img" {...shot(c.img, "410px")} loading="lazy" alt={c.alt} style={{ objectPosition: "50% 0%" }} />
+                    </div>
+                    <span className="t-card">{c.title}</span>
+                    <span className="t-small muted">{c.line}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>
           <div className="nav__item"><a className="nav__link" href="/#games">Games</a></div>
           <div className="nav__item"><a className="nav__link" href="/#clients">Clients</a></div>
-          <div className="nav__item"><a className="nav__link" href="/#studio">Studio</a></div>
+          <div className="nav__item"><a className="nav__link" href="/#pricing">Pricing</a></div>
+          <div className="nav__item"><a className="nav__link" href="/about/">Studio</a></div>
         </nav>
         <div className="nav__actions">
           <a className="btn btn--primary" href="/#start">Start a project</a>

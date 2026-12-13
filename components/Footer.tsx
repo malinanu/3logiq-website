@@ -9,6 +9,7 @@ const arrow = (
   </svg>
 );
 
+// close-type, then footer-columns: the columns follow the nav's order.
 export function Footer() {
   const cols = [
     { h: "Products", items: getBySection("product").map((w) => ({ href: `/work/${w.slug}/`, label: w.name })) },
@@ -18,23 +19,29 @@ export function Footer() {
       items: [
         { href: "/about/", label: "About" },
         { href: "/#clients", label: "Client work" },
+        { href: "/#pricing", label: "Pricing" },
         { href: "/labs/", label: "Labs" },
-        { href: "/#start", label: "Contact" },
+        { href: "/contact/", label: "Contact" },
+      ],
+    },
+    {
+      h: "Policies",
+      items: [
+        { href: "/terms/", label: "Terms" },
+        { href: "/privacy/", label: "Privacy" },
+        { href: "/refund-policy/", label: "Refunds" },
       ],
     },
   ];
   return (
-    <footer className="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+    <footer className="footer closing" id="contact" aria-labelledby="close-h">
       <div className="wrap">
-        <div className="closing__cta close--word">
-          <div className="section-head--split">
-            <div>
-              <h2 id="close-h">Start a project with 3logiq</h2>
-              <p className="t-lead">Web apps, mobile apps and browser games, built and run from Colombo.</p>
-            </div>
-            <a className="btn btn--primary" href="/#start">Start a project{arrow}</a>
+        <div className="closing__cta close--type">
+          <div className="section-head">
+            <h2 id="close-h">Start a project with 3logiq</h2>
+            <p className="t-small muted">Replies within one working day, Sri Lanka time.</p>
           </div>
-          <p className="close__word" aria-hidden="true">3logiq</p>
+          <a className="btn btn--primary btn--xl btn--wide" href="/#start">Start a project{arrow}</a>
         </div>
         <div className="closing__links">
           <div className="grid">
@@ -43,7 +50,7 @@ export function Footer() {
                 <LogoMark />
                 3logiq
               </a>
-              <p className="footer__lede">A software studio in Colombo, Sri Lanka.</p>
+              <p className="footer__lede">Software studio in Colombo</p>
               <address className="footer__contact">
                 <a href={`mailto:${business.email}`}>{business.email}</a>
                 <br />
@@ -53,7 +60,7 @@ export function Footer() {
               </address>
             </div>
             {cols.map((c, i) => (
-              <div key={c.h} className={`span-2 footer__col${i === 0 ? " start-7" : ""}`}>
+              <div key={c.h} className={`span-2 footer__col${i === 0 ? " start-5" : ""}`}>
                 <h3>{c.h}</h3>
                 <ul>
                   {c.items.map((it) => (
@@ -64,10 +71,7 @@ export function Footer() {
             ))}
           </div>
           <div className="footer__legal">
-            <span>
-              &copy; 2026 3logiq &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp;{" "}
-              <a href="/refund-policy/">Refunds</a>
-            </span>
+            <span>&copy; 2026 {business.legalName}, Colombo, Sri Lanka</span>
             <div className="socials" />
           </div>
         </div>

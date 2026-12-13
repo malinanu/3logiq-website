@@ -10,6 +10,12 @@ export const business = {
   email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@3logiq.com",
   /** Support phone, with country code (+94 ...). */
   phone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "+94 78 622 3031",
+  /** WhatsApp link for the same number (wa.me takes digits only). */
+  get whatsapp() {
+    return `https://wa.me/${this.phone.replace(/\D/g, "")}`;
+  },
+  /** The reply promise, worded the same everywhere it appears. */
+  replyTime: "within one working day",
   /** Date the policies were last changed. Update it whenever a policy's wording changes. */
   policiesUpdated: "13 December 2026",
 } as const;

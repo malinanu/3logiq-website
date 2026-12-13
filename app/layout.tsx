@@ -25,7 +25,6 @@ const css = [
   "/assets/icons/icon.css",
   "/assets/ui/base.css",
   "/assets/ui/window/fragment.css",
-  "/assets/ui/stat/fragment.css",
   "/assets/ui/search/fragment.css",
   "/assets/ui/notify/fragment.css",
   "/assets/ui/checklist/fragment.css",
@@ -41,13 +40,13 @@ const kitBoot = `addEventListener('load',function(){setTimeout(async function(){
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="pill" data-motion="" suppressHydrationWarning>
+    <html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="tonal" data-motion="" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap"
         />
         {css.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
@@ -58,9 +57,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="modulepreload" href="/assets/moments/lib.js" />
       </head>
       <body suppressHydrationWarning>
-        {/* deal: hero triptych, nav-mega, close-word, footer-statement, rhythm surface-pairs, buttons pill,
-            mark: the client's logo (replaces the dealt wordmark), palette cobalt-on-sand, type familjen,
-            moments iris-opens (#games) and counter-rolls (#studio) */}
+        {/* deal (v3): hero split; palette olive-on-bone; type funnel; nav-cards, close-type, footer-columns,
+            rhythm dark-band (#games), buttons tonal; effect silk-folds in the hero frame; moments liquid-type
+            (#run statement) and pinned-chapters (#process); the client's logo in place of the dealt mark */}
         <JsonLd
           data={{
             "@context": "https://schema.org",

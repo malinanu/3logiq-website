@@ -156,3 +156,33 @@ export const stackDiagram = {
     { label: "Cloudflare", icon: "cloudflare" },
   ],
 };
+
+export const scopeChecklist = `<div class="ui ui-panel ui-checks" data-ui="checklist">
+  <div class="ui-checks__head">
+    <div class="ui-title">Project scope</div>
+    <span class="ui-spacer"></span>
+    <div class="ui-meta" data-checks-count>3 of 5</div>
+  </div>
+  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+  <ul class="ui-checks__list">
+    <li class="ui-check is-done">${tick}<span class="ui-check__label">Screens and features listed</span></li>
+    <li class="ui-check is-done">${tick}<span class="ui-check__label">Fixed price agreed</span></li>
+    <li class="ui-check is-done">${tick}<span class="ui-check__label">Weekly demo day set</span></li>
+    <li class="ui-check">${tick}<span class="ui-check__label">Launch date in writing</span></li>
+    <li class="ui-check">${tick}<span class="ui-check__label">Scope signed by you</span></li>
+  </ul>
+</div>`;
+
+export const accountsDiagram = {
+  layout: "hub",
+  alt: "At handover the project sits in your own accounts: your GitHub repository, your AWS or Google Cloud account, your Apple and Google Play developer accounts, and the documentation.",
+  center: { label: "Your accounts", icon: "ui:user" },
+  spokes: [
+    { label: "GitHub repo", icon: "github" },
+    { label: "AWS", icon: "aws" },
+    { label: "Google Cloud", icon: "google-cloud" },
+    { label: "App Store", icon: "apple" },
+    { label: "Google Play", icon: "google-play" },
+    { label: "Docs", icon: "markdown" },
+  ],
+};
