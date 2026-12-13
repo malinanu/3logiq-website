@@ -18,7 +18,10 @@ html:root {
 .nav__logo .logo-mark { flex: none; border-radius: 7px; }
 
 /* ---------- hero: the Trunc window on the effect ground, the float card on its lower left ---------- */
-.hero__media.frame--hero { position: relative; overflow: hidden; border-radius: var(--r-lg); }
+.hero__media.frame--hero { position: relative; overflow: hidden; border-radius: var(--r-lg); min-width: 0; width: 100%; contain: paint; }
+.hero__media.frame--hero > .stage { position: absolute; inset: 0; }
+@media (min-width: 640px) and (max-width: 1023px) { .hero__media.frame--hero { min-height: 300px; } }
+@media (max-width: 639px) { .hero__media.frame--hero { min-height: 240px; } }
 .hero__media .ly-float { z-index: 2; }
 
 /* ---------- products: Trunc big, then four product cards ---------- */
@@ -93,3 +96,28 @@ html:root {
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: var(--s-5) 0 0; }
 .chips li { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: var(--t-small); }
 .page-list { margin-top: var(--s-8); }
+
+/* ---------- layout-check round 1 ---------- */
+/* the statement: the two products it names, shown running under it */
+.run-shots { margin-top: var(--s-7); }
+.run-shots .frame { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; }
+.run-shots img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+/* products: four cards two-up below 1024, and compact on a phone so the section stays two screens */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #products .grid > .card.span-3 { grid-column: span 6; }
+  #products .card .panel { --p-h: 200px; }
+  #products .feature__shot { max-height: 320px; overflow: hidden; }
+}
+@media (max-width: 639px) {
+  #products .grid > .card.span-3 { grid-column: span 6; }
+  #products .card .panel { --p-h: 140px; }
+  #products .card > p:not(.card__facts) { display: none; }
+  #products .card h3 { font-size: 15px; }
+  #products .feature .rows { display: none; }
+  #games, #clients { --hm: 2; }
+  .mo-pc__visual .step-ui { padding: var(--s-3); }
+  .mo-pc__visual .dg { min-height: 0; }
+  .mo-pc__visual { max-height: 190px; overflow: hidden; }
+}
+/* games: one screen at 1024 to 1279 */
+@media (min-width: 1024px) and (max-width: 1279px) { #games { --h: 2; } .games-row .card.card--open > .panel { --p-h: 420px; } }

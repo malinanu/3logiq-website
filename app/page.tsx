@@ -235,6 +235,14 @@ export default function Home() {
               them running.
             </p>
           </div>
+          <div className="grid run-shots">
+            <a className="span-6 frame" href="/work/trunc/">
+              <img {...shot("/work/trunc.webp", "(max-width: 639px) 100vw, 628px")} alt="Trunc, live at trunc.site" loading="lazy" />
+            </a>
+            <a className="span-6 frame" href="/work/frostvale/">
+              <img {...shot("/work/frostvale.webp", "(max-width: 639px) 100vw, 628px")} alt="Frostvale, live in the browser" loading="lazy" />
+            </a>
+          </div>
         </div>
       </section>
 
