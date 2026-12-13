@@ -16,6 +16,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#e6dbc7", viewportFit: "cover" };
 
+// Every deploy gets new asset URLs, so Cloudflare and browser caches (the server sends year-long max-age) never serve
+// last deploy's CSS or JS with this deploy's HTML.
+const V = (process.env.GITHUB_SHA || Date.now().toString(36)).slice(0, 8);
+const ver = (u: string) => `${u}?v=${V}`;
+
 const css = [
   "/assets/system.css",
   "/assets/ui/cards.css",
@@ -36,7 +41,7 @@ const css = [
 const headBoot = `document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)`;
 
 // The kit edits the DOM, so it starts only after load (React has hydrated by then), in order.
-const kitBoot = `addEventListener('load',function(){setTimeout(async function(){for(const s of ${JSON.stringify(kitScripts)}){try{await import(s)}catch(e){console.error('kit',s,e)}}},0)})`;
+const kitBoot = `addEventListener('load',function(){setTimeout(async function(){for(const s of ${JSON.stringify(kitScripts.map(ver))}){try{await import(s)}catch(e){console.error('kit',s,e)}}},0)})`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -49,10 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap"
         />
         {css.map((href) => (
-          <link key={href} rel="stylesheet" href={href} />
+          <link key={href} rel="stylesheet" href={ver(href)} />
         ))}
         <script dangerouslySetInnerHTML={{ __html: headBoot }} />
-        <script src="/assets/backgrounds/backgrounds.js" />
+        <script src={ver("/assets/backgrounds/backgrounds.js")} />
         <link rel="modulepreload" href="/assets/moments/moments.js" />
         <link rel="modulepreload" href="/assets/moments/lib.js" />
       </head>
