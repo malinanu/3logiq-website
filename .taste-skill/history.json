@@ -2,17 +2,22 @@
   "palettes": [
     "cobalt-on-sand",
     "cobalt-on-sand",
-    "cobalt-on-sand"
+    "cobalt-on-sand",
+    "olive-on-bone"
   ],
   "types": [
     "host",
     "sora",
-    "familjen"
+    "familjen",
+    "funnel"
   ],
   "dealt": [
     "host",
     "sora",
-    "familjen"
+    "familjen",
+    "funnel",
+    "urbanist",
+    "schibsted"
   ],
   "moments": [
     {
@@ -24,6 +29,16 @@
       "id": "counter-rolls",
       "at": "2026-11-27T21:50:40.488Z",
       "seed": "a3e3ab4b"
+    },
+    {
+      "id": "liquid-type",
+      "at": "2026-12-13T10:49:25.720Z",
+      "seed": "552e674c"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-13T10:49:25.720Z",
+      "seed": "552e674c"
     }
   ]
 }
