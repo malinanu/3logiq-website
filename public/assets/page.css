@@ -1,10 +1,11 @@
-/* 3logiq page CSS (v3). The palette and type exactly as start.mjs dealt them (olive-on-bone, funnel),
-   then only what sits inside a visual and the kit lacks (references/system.md). */
+/* 3logiq page CSS (v3.1). The palette from the client's own logo through start.mjs brand (slate #31383f ground,
+   #f1f0ec ink, orange #ff5a1e accent), type funnel; then only what sits inside a visual and the kit lacks.
+   The inverse tokens are a deeper slate, not the script's light inverse, so #games stays a dark band on a dark page. */
 html:root {
-  --p-bg: #ecebe7; --p-surface: #e1dfd9; --p-ink: #38450f; --p-muted: #5a6537;
-  --p-accent: #38450f; --p-accent-ink: #ecebe7; --p-action: #38450f; --p-action-ink: #ecebe7;
-  --p-inv-bg: #38450f; --p-inv-surface: #435020; --p-inv-ink: #ecebe7; --p-inv-muted: #bbbfaf;
-  --p-inv-accent: #ecebe7; --p-inv-accent-ink: #38450f; --p-inv-action: #ecebe7; --p-inv-action-ink: #38450f;
+  --p-bg: #31383f; --p-surface: #394047; --p-ink: #f1f0ec; --p-muted: #afb0b0;
+  --p-accent: #ff5a1e; --p-accent-ink: #111111; --p-action: #ff5a1e; --p-action-ink: #111111;
+  --p-inv-bg: #22272c; --p-inv-surface: #2b3137; --p-inv-ink: #f1f0ec; --p-inv-muted: #b4b6b7;
+  --p-inv-accent: #ff5a1e; --p-inv-accent-ink: #111111; --p-inv-action: #ff5a1e; --p-inv-action-ink: #111111;
   --font-display: "Funnel Display", system-ui, sans-serif;
   --font-text: "Funnel Sans", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -15,7 +16,7 @@ html:root {
 }
 
 /* the client's logo in the nav and footer */
-.nav__logo .logo-mark { flex: none; border-radius: 7px; }
+.nav__logo .logo-mark { flex: none; border-radius: 7px; box-shadow: 0 0 0 1px rgb(241 240 236 / .22); }
 
 /* ---------- hero: the Trunc window on the effect ground, the float card on its lower left ---------- */
 .hero__media.frame--hero { position: relative; overflow: hidden; border-radius: var(--r-lg); min-width: 0; width: 100%; contain: paint; }

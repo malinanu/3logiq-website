@@ -51,7 +51,7 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO: split. The words left; the Trunc window on the silk-folds ground right, one float card. */}
+      {/* HERO: split. The words left; the Trunc window on the grain-gradient ground right, one float card. */}
       <section className="hero hero--split" data-enter aria-labelledby="hero-h">
         <div className="wrap">
           <div className="hero-text grid hero__grid">
@@ -70,7 +70,7 @@ export default function Home() {
             <div
               className="hero__media span-6 start-7 frame frame--hero"
               data-visual=""
-              data-fx="silk-folds"
+              data-fx="grain-gradient"
               data-fx-seed="7"
               role="img"
               aria-label="The Trunc dashboard: short links, each screened before it goes live"

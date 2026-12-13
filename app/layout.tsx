@@ -45,7 +45,7 @@ const kitBoot = `addEventListener('load',function(){setTimeout(async function(){
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="tonal" data-motion="" suppressHydrationWarning>
+    <html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion="" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -62,9 +62,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="modulepreload" href="/assets/moments/lib.js" />
       </head>
       <body suppressHydrationWarning>
-        {/* deal (v3): hero split; palette olive-on-bone; type funnel; nav-cards, close-type, footer-columns,
-            rhythm dark-band (#games), buttons tonal; effect silk-folds in the hero frame; moments liquid-type
-            (#run statement) and pinned-chapters (#process); the client's logo in place of the dealt mark */}
+        {/* deal (v3.1): hero split; palette from the client's logo (start.mjs brand: slate ground, orange accent); type
+            funnel; nav-mega (v2's, the client's choice), close-type, footer-columns, rhythm dark-band (#games, a deeper
+            slate), buttons tonal; effect grain-gradient in the hero frame; moments liquid-type (#run) and
+            pinned-chapters (#process); the client's logo in place of the dealt mark */}
         <JsonLd
           data={{
             "@context": "https://schema.org",
