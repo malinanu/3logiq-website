@@ -8,6 +8,7 @@ Company site for 3logiq, a software studio in Colombo. Next.js 15 (App Router), 
 - **Deal (keep):** page type `software`; hero `triptych`; palette `cobalt-on-sand`; type `familjen` (Familjen Grotesk + IBM Plex Mono; `host` and `sora` failed hero-lines); nav-mega, close-word, footer-statement, rhythm surface-pairs, pill buttons; moments `iris-opens` (#games) and `counter-rolls` (#studio). The logo is the client's own mark (`components/Logo.tsx`).
 - **Home page** (`app/page.tsx`): one section per screen (1 or 2 at 1440x900): hero, #trunc (app-frame), #products (2x2, two screens), #games, #clients, #studio (diagram + counters), #start (the enquiry form), then `footer.closing` (`components/Footer.tsx`). UI mocks are kit fragments rewritten to our products in `components/fragments.ts`.
 - **Content:** `content/work/*.md`, one per project (`section: product | game | client`); copy `_TEMPLATE.md`. `lib/work.ts` loads them; `/work/[slug]/` renders each. Screenshots go in `public/work/` (real screenshots only).
+- **Policy pages** (PayHere asks for their URLs): `/refund-policy/`, `/privacy/`, `/terms/` from `content/legal/*.md`, rendered by `app/[legal]/page.tsx`. Business details (`{{legalName}}`, `{{address}}`, `{{email}}`, `{{phone}}`, `{{updated}}`) come from `lib/business.ts` and env vars; a line whose value is empty is dropped. Bump `policiesUpdated` when a policy's wording changes.
 - `public/new-year/`: standalone WebAR page, served as is; MediaPipe CDN versions are pinned. `legacy/coming-soon/`: the old site, reference only.
 
 ## Rules

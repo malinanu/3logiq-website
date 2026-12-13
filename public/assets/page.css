@@ -141,3 +141,9 @@ html:root {
 }
 /* gate round 2: on a phone the brief field takes the room the two screens give the form */
 @media (max-width: 639px) { #start textarea { min-height: 480px; } }
+
+/* prose on inner pages: the kit resets lists, so bullets and paragraph spacing come back here */
+.prose p { margin: 0 0 var(--s-4); }
+.prose ul { list-style: disc; padding-left: 1.25em; margin: 0 0 var(--s-4); }
+.prose li::marker { color: var(--muted); }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }

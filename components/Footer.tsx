@@ -56,7 +56,10 @@ export function Footer() {
             ))}
           </div>
           <div className="footer__legal">
-            <span>&copy; 2026 3logiq</span>
+            <span>
+              &copy; 2026 3logiq &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp;{" "}
+              <a href="/refund-policy/">Refunds</a>
+            </span>
             <div className="socials" />
           </div>
         </div>
