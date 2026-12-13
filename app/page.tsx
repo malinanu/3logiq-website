@@ -97,8 +97,8 @@ export default function Home() {
               </h2>
             </div>
             <div className="grid grid--top feature">
-              <div className="span-5 stack-4">
-                <h3>Trunc: short links, QR codes and click analytics</h3>
+              <div className="span-6 stack-4">
+                <h3>Trunc for short links, QR codes and click analytics</h3>
                 <p>
                   Shorten a link, print its QR code and watch every click by country, device and referrer. Destinations
                   are screened for malware before a link goes live.
@@ -110,13 +110,13 @@ export default function Home() {
                 </ul>
                 <p><a className="link" href="https://trunc.site" rel="noopener">Open trunc.site</a></p>
               </div>
-              <a className="span-7 feature__shot" href="/work/trunc/">
-                <img {...shot("/work/trunc.webp", "(max-width: 1023px) 100vw, 737px")} alt="The Trunc home page: a long-link form beside a click chart" />
+              <a className="span-6 start-7 feature__shot" href="/work/trunc/">
+                <img {...shot("/work/trunc.webp", "(max-width: 1023px) 100vw, 628px")} alt="The Trunc home page: a long-link form beside a click chart" />
               </a>
             </div>
           </div>
           <div className="grid">
-            <a className="card card--open span-3" href="/work/yathra/">
+            <a className="card card--open span-6" href="/work/yathra/">
               <div className="panel">
                 <div className="stage stage--fade-b">
                   <div className="at-rise fit" style={v({ "--fit-max": "380px", "--ax": "16px", "--ay": "32px", "--ay-sm": "24px" })} dangerouslySetInnerHTML={html(yathraSearch)} />
@@ -126,7 +126,7 @@ export default function Home() {
               <p>Short travel videos of Sri Lanka, searched by meaning and placed on a map.</p>
               <p className="card__facts">In development · Go, pgvector</p>
             </a>
-            <a className="card card--open span-3" href="/work/sapmaya/">
+            <a className="card card--open span-6" href="/work/sapmaya/">
               <div className="panel">
                 <div className="stage stage--fade-b">
                   <div className="at-rise fit" style={v({ "--fit-max": "380px", "--ax": "16px", "--ay": "calc(100% - 180px)", "--ay-sm": "calc(100% - 180px)" })} dangerouslySetInnerHTML={html(sapmayaNotify)} />
@@ -136,7 +136,7 @@ export default function Home() {
               <p>Hazard zones matched to where people are, with alerts by SMS and browser push.</p>
               <p className="card__facts">In development · Go, PostGIS</p>
             </a>
-            <a className="card card--open span-3" href="/work/spotto/">
+            <a className="card card--open span-6" href="/work/spotto/">
               <div className="panel panel--phone">
                 <img className="frame__img" {...shot("/work/spotto-app.webp", "220px")} alt="The Spotto app: a map of Weligama Bay with a surf school offer" />
               </div>
@@ -144,7 +144,7 @@ export default function Home() {
               <p>A Flutter app, a portal for local businesses and an admin console on one Go API.</p>
               <p className="card__facts">In development · Flutter, Go</p>
             </a>
-            <a className="card card--open span-3" href="/work/happywedding/">
+            <a className="card card--open span-6" href="/work/happywedding/">
               <div className="panel">
                 <div className="stage stage--fade-b">
                   <div className="at-rise fit" style={v({ "--fit-max": "340px", "--ax": "16px", "--ay": "32px", "--ay-sm": "24px" })} dangerouslySetInnerHTML={html(weddingChecklist)} />
@@ -172,7 +172,7 @@ export default function Home() {
             {games.map((g) => (
               <a key={g.slug} className="card card--open span-4" href={`/work/${g.slug}/`}>
                 <div className="panel">
-                  <img className="frame__img" {...shot(g.image!, "(max-width: 1023px) 100vw, 410px")} alt={`${g.name}, in play`} loading="lazy" />
+                  <img className="frame__img" {...shot(g.image!, "(max-width: 1023px) 100vw, 640px")} alt={`${g.name}, in play`} loading="lazy" />
                 </div>
                 <h3>
                   {{ frostvale: "Frostvale, a Christmas open world", astrospin: "AstroSpin, an orbital arcade game" }[g.slug] ?? g.name}
@@ -253,21 +253,21 @@ export default function Home() {
             <h2 id="process-h">How a 3logiq project runs</h2>
             <ol className="mo-pc__steps">
               <li className="mo-pc__step">
-                <h3>A written scope and a fixed quote</h3>
+                <h3>1. A written scope and a fixed quote</h3>
                 <p>One call, then a document with what gets built, the price and the dates. Work starts when you sign it.</p>
                 <figure className="mo-pc__visual" role="img" aria-label="A project scope checklist with the price and demo day agreed">
                   <div className="step-ui" dangerouslySetInnerHTML={html(scopeChecklist)} />
                 </figure>
               </li>
               <li className="mo-pc__step">
-                <h3>Weekly demos on a staging link</h3>
+                <h3>2. Weekly demos on a staging link</h3>
                 <p>You see working software every week and can change course between demos.</p>
                 <figure className="mo-pc__visual">
                   <img className="step-shot" {...shot("/work/frostvale.webp", "(max-width: 1023px) 100vw, 640px")} alt="Frostvale running in a browser, as a client sees a weekly build" loading="lazy" />
                 </figure>
               </li>
               <li className="mo-pc__step">
-                <h3>Handover: the code and accounts are yours</h3>
+                <h3>3. Handover: the code and accounts are yours</h3>
                 <p>The code sits in your GitHub, the servers and app-store accounts are in your name, and you get the docs and a handover session.</p>
                 <figure className="mo-pc__visual">
                   <div className="dg" data-diagram="">
@@ -289,7 +289,7 @@ export default function Home() {
             <p>A guide to what projects cost. Your quote is fixed in writing before work starts.</p>
           </div>
           <div className="grid grid--top">
-            <ul className="rows span-7">
+            <ul className="rows span-6">
               {prices.map((p) => (
                 <li key={p.kind}>
                   <span className="rows__name">{p.kind}</span>
@@ -298,8 +298,8 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <div className="span-4 start-9 stack-4">
-              <h3>What every client gets</h3>
+            <div className="span-6 start-7 stack-4">
+              <h3>What every 3logiq client gets</h3>
               <ul className="terms">
                 {terms.map((t) => (
                   <li key={t}>{check}<span>{t}</span></li>
